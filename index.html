@@ -31,6 +31,7 @@
     <link rel="canonical" href="https://flowsixlog.com/" />
     <link rel="alternate" type="text/plain" title="LLM Summary" href="https://flowsixlog.com/llms.txt" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/logo-512.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -41,7 +42,15 @@
             "name": "FLOWSIXLOG",
             "url": "https://flowsixlog.com/",
             "email": "request@flowsixlog.com",
-            "logo": "https://flowsixlog.com/favicon.svg",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://flowsixlog.com/logo-512.png",
+              "width": 512,
+              "height": 512
+            },
+            "sameAs": [
+              "https://github.com/chalabro/FLOWSIXLOG-web"
+            ],
             "description": "All-in-one, mobile-first freight workspace for air cargo (IATA) and road freight operations, keeping air and road rules strictly separated."
           },
           {

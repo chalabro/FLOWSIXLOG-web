@@ -55,10 +55,10 @@ https://docs.google.com/spreadsheets/d/1eK5rn4ZFuseqTLZuvWaDb_0bDLX90HA2ILbFo1MA
 ## Fait le 22 déc. 2026 (SEO & indexation)
 - **GitHub (`chalabro/FLOWSIXLOG-web`)** : `homepage` passé de `flowsixlog-web.vercel.app` à **`https://flowsixlog.com`**, description et topics (`air-cargo`, `road-freight`, `logistics`, `iata`) ajoutés.
 - **Google Search Console** : balise `<meta name="google-site-verification" ...>` ajoutée dans `index.html` (`f05ecad`, build vert, poussée sur `main`), propriété `https://flowsixlog.com/` validée, `sitemap.xml` envoyé et détecté, **indexation demandée**.
-- **Bing Webmaster Tools** : import depuis Google Search Console lancé (1 site + 1 sitemap détectés).
+- **Bing Webmaster Tools** : importé depuis Google Search Console (1 site + 1 sitemap).
+- **Logo PNG + `sameAs` + bug favicon corrigé** : `public/favicon.svg` corrigé (courbe bleue tronquée à cause d'un point de contrôle Bézier manquant `260`), `public/logo-512.png` généré (512×512 PNG, utilisé comme `apple-touch-icon` et `Organization.logo` en `ImageObject`), `sameAs` ajouté vers `https://github.com/chalabro/FLOWSIXLOG-web`.
 
 ## Reste à faire
-1. *(Optionnel)* Remplacer `logo` SVG du JSON-LD `Organization` par un PNG (`512×512`) et ajouter `sameAs` (GitHub / LinkedIn / YouTube).
-2. *(Optionnel)* Créer 1 à 3 pages dédiées citables par Google et les LLMs (ex. `/faq`, poids taxable IATA sourcé, dimensions ULD sourcées).
-3. *(Optionnel)* Revoir la netteté des 4 vidéos compressées sur téléphone (`public/media/_raw/` contient les originaux bruts en cas de besoin de ré-encodage CRF 22–24).
-4. *(Optionnel)* Créer les profils externes (page LinkedIn entreprise, vidéos sur YouTube) avec lien vers `https://flowsixlog.com`.
+1. *(Optionnel)* Créer 1 à 3 pages dédiées citables par Google et les LLMs (ex. `/faq`, poids taxable IATA sourcé, dimensions ULD sourcées).
+2. *(Optionnel)* Revoir la netteté des 4 vidéos compressées sur téléphone (`public/media/_raw/` contient les originaux bruts en cas de besoin de ré-encodage CRF 22–24).
+3. *(Optionnel)* Créer les profils externes (page LinkedIn entreprise, vidéos sur YouTube) avec lien vers `https://flowsixlog.com` et les ajouter à `sameAs`.
