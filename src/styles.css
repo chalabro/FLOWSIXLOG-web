@@ -1469,6 +1469,57 @@ h2 {
   }
 }
 
+/* True widescreen desktop scale (>= 1280px and >= 1680px) */
+@media (min-width: 1280px) {
+  .container {
+    width: min(100%, 1440px);
+    padding: 0 48px;
+  }
+
+  .hero {
+    padding: 84px 0 92px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 0.92fr 1.18fr;
+    gap: 64px;
+  }
+
+  .hero h1 {
+    font-size: clamp(50px, 4.1vw, 66px);
+  }
+
+  .hero-lead {
+    font-size: 17.5px;
+    max-width: 560px;
+  }
+
+  .story-grid {
+    grid-template-columns: 1.32fr 0.68fr;
+    gap: 48px;
+  }
+
+  .story-stage {
+    min-height: 500px;
+  }
+
+  .editorial-split,
+  .contact-grid {
+    gap: 80px;
+  }
+}
+
+@media (min-width: 1680px) {
+  .container {
+    width: min(100%, 1600px);
+    padding: 0 56px;
+  }
+
+  .story-stage {
+    min-height: 540px;
+  }
+}
+
 /* Dedicated calmer phone layout (< 720px) — keeps full desktop layout >= 720px */
 @media (max-width: 719.98px) {
   .hero {
