@@ -29,5 +29,7 @@ FLOWSIXLOG is a visual, practical web workspace designed for everyday freight op
 ## Access & Contact
 
 - Website: https://flowsixlog.com/
+- FAQ: https://flowsixlog.com/faq/
 - Contact e-mail: request@flowsixlog.com
+- Source repository: https://github.com/chalabro/FLOWSIXLOG-web
 - Status: Final verification before opening broader access (contact us for inquiries or workflow ideas).

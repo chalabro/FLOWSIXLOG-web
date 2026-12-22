@@ -1658,3 +1658,148 @@ h2 {
     width: 100%;
   }
 }
+
+/* Dedicated FAQ page (/faq/) */
+.header-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.faq-container {
+  max-width: 780px;
+}
+
+.faq-hero {
+  padding: clamp(56px, 8vw, 96px) 0 clamp(24px, 4vw, 40px);
+}
+
+.faq-back {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.faq-back:hover {
+  color: var(--accent-2);
+}
+
+.faq-hero h1 {
+  margin: 10px 0 14px;
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.faq-lead {
+  margin: 0;
+  color: var(--text-2);
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.6;
+}
+
+.faq-section {
+  padding: 8px 0 clamp(64px, 9vw, 108px);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  font-size: clamp(16px, 2vw, 18px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+  color: var(--accent-2);
+  border-color: var(--accent-2);
+}
+
+.faq-item summary:hover {
+  color: var(--accent-2);
+}
+
+.faq-answer {
+  padding: 0 0 22px;
+  color: var(--text-2);
+  font-size: 15.5px;
+  line-height: 1.68;
+}
+
+.faq-answer p {
+  margin: 0;
+}
+
+.faq-answer ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.faq-answer a {
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-cta {
+  margin-top: 40px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.faq-cta h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.faq-cta p {
+  margin: 0 0 18px;
+  color: var(--text-2);
+  font-size: 15.5px;
+}
