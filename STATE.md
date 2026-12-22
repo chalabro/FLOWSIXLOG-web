@@ -37,12 +37,12 @@ https://docs.google.com/spreadsheets/d/1eK5rn4ZFuseqTLZuvWaDb_0bDLX90HA2ILbFo1MA
 | Fichier | Scène | Modèle · format | Crédits | Coût USD / EUR | État | ID tâche Kling AI |
 |---|---|---|---:|---:|---|---|
 | `hero-cargo.mp4` (1,97 Mo) | Ancien Hero tarmac | `kling-video-v3_0` · 5 s · 1080p · muet | 40 | 0,46 $ / 0,44 € | Remplacée (conservée en secours) | `AWGR4uSi_r92KxDECDqIycuSlEmK5AtA6-yguJ40mch3hgLErdjF0pIxnO_gux5bb6z9gt6e` |
-| `regional-road.mp4` (0,67 Mo compressée ; brute 14,93 Mo) | Scène 03 — Argentine | `kling-video-v3_0_turbo` · 5 s · 1080p · muet | 50 | 0,58 $ / 0,55 € | Active (`0.55x`, sans boucle) | `AXn9pt-6Iy02m7rchMQ-uSw9ID0SJuZqQLSbG6hRUEAx0-LSQ5jKjys3IrCYoqIb12cjSB-l` |
-| `after-hours-mobile.mp4` (0,45 Mo compressée ; brute 11,10 Mo) | Scène 01 — Hors horaires | `kling-video-v3_0_turbo` · 10 s · 1080p · muet | 100 | 1,15 $ / 1,09 € | Active (10 s natives) | `AYApESD_MqQSHEzG1PUiqv88o8FehzD9WcmYhHWzcZAXtyQ-KZTwOOPInbJmL44OtqL16ESf` |
+| `regional-road.mp4` (2,36 Mo compressée ; brute 14,93 Mo) | Scène 03 — Argentine | `kling-video-v3_0_turbo` · 5 s · 1080p · muet | 50 | 0,58 $ / 0,55 € | Active (`0.55x`, sans boucle) | `AXn9pt-6Iy02m7rchMQ-uSw9ID0SJuZqQLSbG6hRUEAx0-LSQ5jKjys3IrCYoqIb12cjSB-l` |
+| `after-hours-mobile.mp4` (1,33 Mo compressée ; brute 11,10 Mo) | Scène 01 — Hors horaires | `kling-video-v3_0_turbo` · 10 s · 1080p · muet | 100 | 1,15 $ / 1,09 € | Active (10 s natives) | `AYApESD_MqQSHEzG1PUiqv88o8FehzD9WcmYhHWzcZAXtyQ-KZTwOOPInbJmL44OtqL16ESf` |
 | `hero-tarmac-mobile.mp4` (16,45 Mo) | Hero tarmac v1 (feuille répétitive) | `kling-video-v3_0_turbo` · 10 s · 1080p · muet | 100 | 1,15 $ / 1,09 € | Remplacée par v2 | `AXlk9w9xJ0RzJDMVj235d1toW3ZR_EizzUpbQFn8voVZLdHSlV4e2htku7LBb_CP07hwihQH` |
-| `hero-tarmac-mobile-v2.mp4` (0,59 Mo compressée ; brute 15,07 Mo) | Hero tarmac v2 (mobile-first, logo « 6 ») | `kling-video-v3_0_turbo` · 10 s · 1080p · muet | 100 | 1,15 $ / 1,09 € | Active (validée par le propriétaire le 21 déc. 2026) | `ATKqIsactPI-NPeXOKM2ptypHdmiWD5ipQj8_2bOG56nvBvDWVSL_CIZl1cOnEHB4TxPD2MV` |
+| `hero-tarmac-mobile-v2.mp4` (1,68 Mo compressée ; brute 15,07 Mo) | Hero tarmac v2 (mobile-first, logo « 6 ») | `kling-video-v3_0_turbo` · 10 s · 1080p · muet | 100 | 1,15 $ / 1,09 € | Active (validée par le propriétaire le 21 déc. 2026) | `ATKqIsactPI-NPeXOKM2ptypHdmiWD5ipQj8_2bOG56nvBvDWVSL_CIZl1cOnEHB4TxPD2MV` |
 | `department-sync.mp4` (13,73 Mo) | Scène 02 v1 (plan large trop subtil) | `kling-video-v3_0_turbo` · 10 s · 1080p · muet | 100 | 1,15 $ / 1,09 € | Remplacée par v2 | `AcMwFBaXIjO49s0M-JuUcyw173r2m1hHrE_CodEbL89CnkqRoOvDbs3KOEAjIzkRU4PI5Yon` |
-| `department-sync-v2.mp4` (0,33 Mo compressée ; brute 7,05 Mo) | Scène 02 v2 (3 plans multi-shot, vrai logo FLOWSIXLOG) | `kling-video-v3_0` · 10 s · 1080p · muet | 80 | 0,92 $ / 0,87 € | Active (validée par le propriétaire le 21 déc. 2026) | `AQQV320J6BWWUbQ2CFSbOU_gCegLdZo1-3gfsyfw3xQn3HXQePQNz3iXbU1GLyyp29VU7Cjp` |
+| `department-sync-v2.mp4` (1,00 Mo compressée ; brute 7,05 Mo) | Scène 02 v2 (3 plans multi-shot, vrai logo FLOWSIXLOG) | `kling-video-v3_0` · 10 s · 1080p · muet | 80 | 0,92 $ / 0,87 € | Active (validée par le propriétaire le 21 déc. 2026) | `AQQV320J6BWWUbQ2CFSbOU_gCegLdZo1-3gfsyfw3xQn3HXQePQNz3iXbU1GLyyp29VU7Cjp` |
 
 ## Fait le 21 déc. 2026 (vérifications)
 - **Contrôle navigateur 360 px et desktop (clair et sombre)** : vert — zéro débordement horizontal, Hero v2, scènes 01 / 02 v2 / 03, pilules Scène 02 propres, *Simulate client “OK”*, `#next` *And more — shaped by you*, formulaire et *Copy address* OK.
@@ -58,8 +58,9 @@ https://docs.google.com/spreadsheets/d/1eK5rn4ZFuseqTLZuvWaDb_0bDLX90HA2ILbFo1MA
 - **Bing Webmaster Tools** : importé depuis Google Search Console (1 site + 1 sitemap).
 - **Logo PNG + `sameAs` + bug favicon corrigé** : `public/favicon.svg` corrigé (courbe bleue tronquée à cause d'un point de contrôle Bézier manquant `260`), `public/logo-512.png` généré (512×512 PNG, utilisé comme `apple-touch-icon` et `Organization.logo` en `ImageObject`), `sameAs` ajouté vers `https://github.com/chalabro/FLOWSIXLOG-web`.
 - **Page dédiée `/faq/`** : `vite.config.ts` multi-page + `faq/index.html` (8 Q&R sourcées/honnêtes alignées avec `llms.txt`, `canonical`, OpenGraph, `BreadcrumbList` + `FAQPage` JSON-LD, accordéon natif `<details>`, thème clair/sombre), liens ajoutés dans header/footer, `sitemap.xml` et `llms.txt`. Build vert (`dist/index.html` + `dist/faq/index.html`).
+- **Ré-encodage vidéo haute netteté (FFmpeg 9.1)** : 4 vidéos actives ré-encodées depuis `public/media/_raw/` en `1600 px max / CRF 23 / preset slow / yuv420p / +faststart / muet` — **48,15 Mo → 6,37 Mo** (-87 %), beaucoup plus nettes sur mobile et grand écran desktop (Hero v2 : 1,68 Mo ; Scène 01 : 1,33 Mo ; Scène 02 v2 : 1,00 Mo ; Scène 03 : 2,36 Mo).
 
 ## Reste à faire
-1. *(Optionnel)* Vérifier `https://flowsixlog.com/faq/` en ligne et demander son indexation dans Google Search Console (et ajouter un guide thématique sourcé type poids taxable IATA ou dimensions ULD).
-2. *(Optionnel)* Revoir la netteté des 4 vidéos compressées sur téléphone (`public/media/_raw/` contient les originaux bruts en cas de besoin de ré-encodage CRF 22–24).
+1. *(Optionnel)* Vérifier `https://flowsixlog.com/faq/` et la netteté des vidéos en ligne sur téléphone et grand écran, et demander l'indexation de `/faq/` dans Google Search Console.
+2. *(Optionnel)* Ajouter un guide thématique sourcé (ex. calcul de poids taxable aérien IATA ou dimensions ULD sourcées).
 3. *(Optionnel)* Créer les profils externes (page LinkedIn entreprise, vidéos sur YouTube) avec lien vers `https://flowsixlog.com` et les ajouter à `sameAs`.
