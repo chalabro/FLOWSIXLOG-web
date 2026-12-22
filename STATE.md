@@ -1,0 +1,57 @@
+# FLOWSIXLOG-web — État du projet vitrine (`flowsixlog.com`)
+
+Dernière mise à jour : **21 déc. 2026** (par Gemini / Antigravity).
+
+## Où en est le projet
+- **Dossier local** : `C:\Users\Sammy Wey\Projets\FLOWSIXLOG-web` (séparé de l'app PWA `FLOWSIXLOG-gemini` pour ne toucher aucune branche ni la CI).
+- **Git / GitHub** : **pas encore initialisé** (aucun dépôt distant, aucune branche, aucun commit pour le moment).
+- **Déploiement Vercel** : **pas encore déployé** (aucune URL de production/aperçu en ligne).
+- **Aperçu local** :
+  ```powershell
+  npm run preview -- --port 4188 --strictPort
+  ```
+  → `http://localhost:4188/` (port 4188 choisi pour éviter le cache Service Worker de la PWA sur 4173).
+- **Build vérifié** : `npm run build` (`tsc --noEmit && vite build`) **vert** (21 déc. 2026).
+
+## Contenu de la page (`index.html`, `src/main.ts`, `src/styles.css`)
+- **Langue** : anglais uniquement.
+- **Thème** : clair par défaut (`#f3f5f8`) avec bascule sombre (`#121821`), polices auto-hébergées `Manrope` + `DM Mono`, zéro mur de tuiles.
+- **Phrase signature validée par le propriétaire** : *« Freight information, finally in one place. »*
+- **Sections** :
+  1. **Hero** : message d'accès honnête (connexion prête avec l'app, vérifications finales en cours) + vidéo tarmac mobile-first (`hero-tarmac-mobile-v2.mp4`, 10 s, validée le 21 déc. 2026 — agent tenant son porte-bloc puis soulagé en regardant le téléphone de la coordinatrice, logo « 6 » brodé sur les vestes).
+  2. **Three moments (`#story`, 10 s par scène)** :
+     - **01** — Hors horaires au téléphone (`after-hours-mobile.mp4`, 10 s natives) : répondre avec ses propres données enregistrées (exemples non exhaustifs).
+     - **02** — Synchronisation éclair entre départements (`department-sync-v2.mp4`, 10 s natives, 3 plans : clic sur le vrai logo FLOWSIXLOG → Booking & Ops → camionneur dehors) : outils interconnectés réduisant la charge de travail des autres départements.
+     - **03** — Annuaire truckers, exemple Argentine (`regional-road.mp4`, 5 s jouées à `0.55x` sans boucle).
+  3. **Simple for anyone (`#simple`)** : aperçu interactif *« Simulate client “OK” »* (synchro en un clic), mobile-first & desktop.
+  4. **Already built (`#inside`)** et **On the horizon (`#next`)** : références dosées sans tout dévoiler + ligne *« And more — shaped by you »* avec lien *Share your ideas with us* vers `#contact`.
+  5. **Contact (`#contact`)** : `request@flowsixlog.com` + bouton *Copy address* + formulaire relié à `api/contact.ts` (Resend, honeypot anti-spam, limite 5/h par IP).
+
+## Vidéos Kling AI (`public/media/`)
+Suivi complet des coûts dans Google Sheets — **`FLOWSIXLOG — pilotage du projet (SOW, PRD, calendrier)`**, onglet **`Vidéos Kling AI`** :
+https://docs.google.com/spreadsheets/d/1eK5rn4ZFuseqTLZuvWaDb_0bDLX90HA2ILbFo1MAeYE/edit
+
+*(Facture globale Kling AI Standard : **7,59 USD / 7,20 EUR** débités Revolut, déjà comptée dans l'onglet `FinOps réel`. Base unitaire : 660 crédits payés = 0,01150 USD / 0,01091 EUR par crédit. Solde restant au 21 déc. 2026 : **206 crédits**.)*
+
+| Fichier | Scène | Modèle · format | Crédits | Coût USD / EUR | État | ID tâche Kling AI |
+|---|---|---|---:|---:|---|---|
+| `hero-cargo.mp4` (1,97 Mo) | Ancien Hero tarmac | `kling-video-v3_0` · 5 s · 1080p · muet | 40 | 0,46 $ / 0,44 € | Remplacée (conservée en secours) | `AWGR4uSi_r92KxDECDqIycuSlEmK5AtA6-yguJ40mch3hgLErdjF0pIxnO_gux5bb6z9gt6e` |
+| `regional-road.mp4` (0,67 Mo compressée ; brute 14,93 Mo) | Scène 03 — Argentine | `kling-video-v3_0_turbo` · 5 s · 1080p · muet | 50 | 0,58 $ / 0,55 € | Active (`0.55x`, sans boucle) | `AXn9pt-6Iy02m7rchMQ-uSw9ID0SJuZqQLSbG6hRUEAx0-LSQ5jKjys3IrCYoqIb12cjSB-l` |
+| `after-hours-mobile.mp4` (0,45 Mo compressée ; brute 11,10 Mo) | Scène 01 — Hors horaires | `kling-video-v3_0_turbo` · 10 s · 1080p · muet | 100 | 1,15 $ / 1,09 € | Active (10 s natives) | `AYApESD_MqQSHEzG1PUiqv88o8FehzD9WcmYhHWzcZAXtyQ-KZTwOOPInbJmL44OtqL16ESf` |
+| `hero-tarmac-mobile.mp4` (16,45 Mo) | Hero tarmac v1 (feuille répétitive) | `kling-video-v3_0_turbo` · 10 s · 1080p · muet | 100 | 1,15 $ / 1,09 € | Remplacée par v2 | `AXlk9w9xJ0RzJDMVj235d1toW3ZR_EizzUpbQFn8voVZLdHSlV4e2htku7LBb_CP07hwihQH` |
+| `hero-tarmac-mobile-v2.mp4` (0,59 Mo compressée ; brute 15,07 Mo) | Hero tarmac v2 (mobile-first, logo « 6 ») | `kling-video-v3_0_turbo` · 10 s · 1080p · muet | 100 | 1,15 $ / 1,09 € | Active (validée par le propriétaire le 21 déc. 2026) | `ATKqIsactPI-NPeXOKM2ptypHdmiWD5ipQj8_2bOG56nvBvDWVSL_CIZl1cOnEHB4TxPD2MV` |
+| `department-sync.mp4` (13,73 Mo) | Scène 02 v1 (plan large trop subtil) | `kling-video-v3_0_turbo` · 10 s · 1080p · muet | 100 | 1,15 $ / 1,09 € | Remplacée par v2 | `AcMwFBaXIjO49s0M-JuUcyw173r2m1hHrE_CodEbL89CnkqRoOvDbs3KOEAjIzkRU4PI5Yon` |
+| `department-sync-v2.mp4` (0,33 Mo compressée ; brute 7,05 Mo) | Scène 02 v2 (3 plans multi-shot, vrai logo FLOWSIXLOG) | `kling-video-v3_0` · 10 s · 1080p · muet | 80 | 0,92 $ / 0,87 € | Active (validée par le propriétaire le 21 déc. 2026) | `AQQV320J6BWWUbQ2CFSbOU_gCegLdZo1-3gfsyfw3xQn3HXQePQNz3iXbU1GLyyp29VU7Cjp` |
+
+## Fait le 21 déc. 2026 (vérifications)
+- **Contrôle navigateur 360 px et desktop (clair et sombre)** : vert — zéro débordement horizontal, Hero v2, scènes 01 / 02 v2 / 03, pilules Scène 02 propres, *Simulate client “OK”*, `#next` *And more — shaped by you*, formulaire et *Copy address* OK.
+- **Compression FFmpeg 9.1** (`H.264 / yuv420p / 1280px max / CRF 28 / +faststart / muet`) : **48,15 Mo → 2,04 Mo** au total (-96 %). Originaux bruts sauvegardés dans `public/media/_raw/`.
+- **Google Sheets FinOps (`Vidéos Kling AI`)** : mis à jour et relu (7 vidéos, **570 crédits**, **6,56 USD / 6,22 EUR**, solde restant **206 crédits**).
+
+## Reste à faire
+1. **Revoir visuellement la netteté** des 4 vidéos compressées si besoin (si une scène paraît trop compressée, on ré-encode depuis `public/media/_raw/` en CRF 23).
+2. **Déploiement `flowsixlog.com`** :
+   - Initialiser git et créer le dépôt GitHub `chalabro/FLOWSIXLOG-web`.
+   - Importer dans Vercel Pro avec `RESEND_API_KEY` et `MAIL_FROM=FLOWSIXLOG <login@send.flowsixlog.com>`.
+   - Attacher `flowsixlog.com` (et `www.flowsixlog.com`) **sans toucher** aux DNS mail existants (MX/TXT Zoho et sous-domaine `send.`).
+   - Tester l'envoi réel du formulaire `/api/contact` vers `request@flowsixlog.com`.

@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f5f8" />
+    <title>FLOWSIXLOG — Logistics made easy</title>
+    <meta
+      name="description"
+      content="All-in-one freight workspace for air cargo and road operations. Clear information, honest figures, built for everyday freight work."
+    />
+    <meta property="og:title" content="FLOWSIXLOG — Logistics made easy" />
+    <meta
+      property="og:description"
+      content="All-in-one freight workspace for air cargo and road operations. Clear information, honest figures, built for everyday freight work."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flowsixlog.com" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="FLOWSIXLOG home">
+          <svg
+            class="brand-mark"
+            width="32"
+            height="32"
+            viewBox="40 40 432 432"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="256" cy="322" r="104" fill="none" stroke="#f5892b" stroke-width="58" />
+            <path
+              d="M 360 112 C 300 72 206 86 172 166 C 158 200 152 260 152 322"
+              fill="none"
+              stroke="var(--header-bg-solid)"
+              stroke-width="86"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 360 112 C 300 72 206 86 172 166 C 158 200 152 260 152 322"
+              fill="none"
+              stroke="#3d9df2"
+              stroke-width="58"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="brand-name">FLOWSIX<span>LOG</span></span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a href="#story">Example</a>
+          <a href="#inside">Inside</a>
+          <a href="#next">Next</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch theme"
+          >
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+          <a class="header-contact-link" href="#contact">
+            <span>Get in touch</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO: Copy + authentic documentary freighter & truck photography -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="status-line">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>WORKSPACE IN FINAL VERIFICATION</span>
+            </div>
+
+            <h1>
+              Freight information,<br />
+              finally in <em>one place</em>.
+            </h1>
+
+            <p class="hero-lead">
+              Simple enough for a first-timer, sharp enough for a freight veteran. Visual,
+              practical, and mobile-first — built so anyone, at any age, can move air cargo and
+              road freight with ease on a phone or at a desk.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn-primary" href="#contact">Get in touch</a>
+              <a class="btn-ghost" href="#story">
+                <span>See a real-world example</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M19 12l-7 7-7-7" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="launch-note" role="note">
+              <span class="launch-note-label">ACCESS STATUS</span>
+              <p>
+                The connection between <strong>flowsixlog.com</strong> and our workspace is ready.
+                We are completing our final data and reference checks before opening access — we
+                would rather take the time to get every figure right than show approximations.
+              </p>
+            </div>
+          </div>
+
+          <figure class="hero-media">
+            <div class="photo-frame">
+              <video
+                id="hero-video"
+                class="hero-video"
+                src="/media/hero-tarmac-mobile-v2.mp4"
+                poster="/media/hero-tarmac-mobile.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="Ramp agent unable to find a paper sheet on his clipboard at sunrise while a freight coordinator shows him the information clearly on her smartphone, with a white cargo freighter, ULD loader, and box truck behind them"
+              ></video>
+              <div class="photo-route-strip" aria-hidden="true">
+                <span class="strip-leg is-air">AIR CARGO · IATA</span>
+                <span class="strip-line"></span>
+                <span class="strip-leg is-road">ROAD FREIGHT</span>
+              </div>
+            </div>
+            <figcaption class="photo-caption">
+              <span>Air and road in one calm workspace — without ever mixing their rules.</span>
+              <span class="mono-dim">AIR ≠ ROAD</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- QUIET EDITORIAL TICKER -->
+      <div class="ticker-band" aria-hidden="true">
+        <div class="ticker-track">
+          <span>AIR CARGO · IATA</span>
+          <span class="ticker-sep">/</span>
+          <span>CHARGEABLE WEIGHT</span>
+          <span class="ticker-sep">/</span>
+          <span>CARRIER RATE REQUESTS</span>
+          <span class="ticker-sep">/</span>
+          <span>3D ULD BUILD-UP</span>
+          <span class="ticker-sep">/</span>
+          <span>TRUCKER DIRECTORY</span>
+          <span class="ticker-sep">/</span>
+          <span>3D TRUCK LOADING</span>
+          <span class="ticker-sep">/</span>
+          <span>HUB WEATHER &amp; PULSE</span>
+          <span class="ticker-sep">/</span>
+          <span>FREIGHT SCHOOL</span>
+          <span class="ticker-sep">/</span>
+          <!-- Seamless duplicate -->
+          <span>AIR CARGO · IATA</span>
+          <span class="ticker-sep">/</span>
+          <span>CHARGEABLE WEIGHT</span>
+          <span class="ticker-sep">/</span>
+          <span>CARRIER RATE REQUESTS</span>
+          <span class="ticker-sep">/</span>
+          <span>3D ULD BUILD-UP</span>
+          <span class="ticker-sep">/</span>
+          <span>TRUCKER DIRECTORY</span>
+          <span class="ticker-sep">/</span>
+          <span>3D TRUCK LOADING</span>
+          <span class="ticker-sep">/</span>
+          <span>HUB WEATHER &amp; PULSE</span>
+          <span class="ticker-sep">/</span>
+          <span>FREIGHT SCHOOL</span>
+          <span class="ticker-sep">/</span>
+        </div>
+      </div>
+
+      <!-- SECTION 2: PROMOTIONAL ANIMATED STORY REEL (3 real-world scenes, photo crossfade) -->
+      <section class="section section-story" id="story">
+        <div class="container">
+          <div class="story-header reveal">
+            <div>
+              <span class="eyebrow">REAL MOMENTS · BUILT FOR MOBILE &amp; TEAMS</span>
+              <h2>Three moments where FLOWSIXLOG changes your day.</h2>
+              <p class="story-sub">
+                Answering a rate request after office hours from your phone, keeping every
+                department aligned in one click, or finding a local trucker in a country you have
+                never shipped to before.
+              </p>
+            </div>
+            <button type="button" class="reel-toggle" id="reel-toggle" aria-pressed="false">
+              <span class="reel-dot" aria-hidden="true"></span>
+              <span id="reel-toggle-label">Pause preview</span>
+            </button>
+          </div>
+
+          <div class="story-grid reveal">
+            <!-- Left: Multi-scene photographic + animated UI stage (ready for 5s .mp4 loops too) -->
+            <div class="story-stage" data-active="0">
+              <video
+                id="story-video-0"
+                src="/media/after-hours-mobile.mp4"
+                poster="/media/after-hours-mobile.jpg"
+                autoplay
+                muted
+                playsinline
+                preload="metadata"
+                aria-label="Freight professional relaxing by a window at dusk, calmly checking a smartphone and setting it down"
+                class="story-bg is-active"
+                data-bg="0"
+              ></video>
+              <video
+                id="story-video-1"
+                src="/media/department-sync-v2.mp4"
+                poster="/media/department-sync-v2.jpg"
+                muted
+                playsinline
+                preload="metadata"
+                aria-label="Sales clicks send inside FLOWSIXLOG, instantly syncing Booking & Operations and the truck driver at the loading dock"
+                class="story-bg"
+                data-bg="1"
+              ></video>
+              <video
+                id="story-video-2"
+                src="/media/regional-road.mp4"
+                poster="/media/regional-road.jpg"
+                muted
+                playsinline
+                preload="metadata"
+                aria-label="Freight truck driving along an open regional highway toward a small sunlit town in South America"
+                class="story-bg"
+                data-bg="2"
+              ></video>
+              <div class="story-scrim" aria-hidden="true"></div>
+
+              <div class="story-topbar">
+                <span class="story-badge" id="story-badge">MOBILE-FIRST · AFTER HOURS</span>
+                <span class="story-counter" id="story-counter">01 / 03</span>
+              </div>
+
+              <!-- Animated scene frames -->
+              <div class="story-frames">
+                <div class="story-frame is-active" data-scene="0">
+                  <span class="frame-kicker">20:15 · AFTER HOURS · YOUR COMPANY PLAYBOOK</span>
+                  <div class="frame-headline">A rate request arrives at night — answer on your phone using everything your company keeps inside.</div>
+                  <div class="frame-meta">
+                    <span>Rate grids, fixed prices, oversize positions, DG approvals…</span>
+                    <span class="mono-sep">·</span>
+                    <span>Just a few examples — if your team needs it, you can store it.</span>
+                  </div>
+                </div>
+
+                <div class="story-frame" data-scene="1" hidden>
+                  <span class="frame-kicker is-air">ONE CLICK · INSTANT SYNC ACROSS DEPARTMENTS</span>
+                  <div class="frame-route">
+                    <span class="route-pill is-air">Sales · Sent</span>
+                    <span class="route-arrow" aria-hidden="true">→</span>
+                    <span class="route-pill is-road">Booking &amp; Ops · Synced</span>
+                    <span class="route-arrow" aria-hidden="true">→</span>
+                    <span class="route-pill is-good">Driver · Live update</span>
+                  </div>
+                  <div class="frame-meta">
+                    <span>Connected tools pass every update automatically — reducing manual follow-up and workload for every other department.</span>
+                  </div>
+                </div>
+
+                <div class="story-frame" data-scene="2" hidden>
+                  <span class="frame-kicker is-road">EXAMPLE · ARGENTINA TRUCKER DIRECTORY</span>
+                  <div class="frame-route">
+                    <span class="route-pill is-air">ORIGIN → EZE (Air)</span>
+                    <span class="route-arrow" aria-hidden="true">→</span>
+                    <span class="route-pill is-road">Small town (Local trucker)</span>
+                  </div>
+                  <div class="frame-meta">
+                    <span>Never shipped there before? Find regional road coverage effortlessly with the directory we are building.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 3 interactive story beats with live progress bar (zero card wall) -->
+            <div class="story-beats" role="tablist" aria-label="Three FLOWSIXLOG moments">
+              <button
+                type="button"
+                class="beat-row is-active"
+                role="tab"
+                aria-selected="true"
+                data-scene="0"
+              >
+                <div class="beat-progress"><span class="beat-fill"></span></div>
+                <span class="beat-num">01</span>
+                <div class="beat-copy">
+                  <strong>After-hours requests, answered your way</strong>
+                  <span>Reply cleanly from your phone using your company’s own playbook — rates, formats, DG approvals, and almost anything else your team needs.</span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="beat-row"
+                role="tab"
+                aria-selected="false"
+                data-scene="1"
+              >
+                <div class="beat-progress"><span class="beat-fill"></span></div>
+                <span class="beat-num">02</span>
+                <div class="beat-copy">
+                  <strong>Lightning sync across departments</strong>
+                  <span>Because every tool inside FLOWSIXLOG is interconnected, one click updates Sales, Booking, Operations, and Drivers automatically — cutting repetitive work for every other department.</span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="beat-row"
+                role="tab"
+                aria-selected="false"
+                data-scene="2"
+              >
+                <div class="beat-progress"><span class="beat-fill"></span></div>
+                <span class="beat-num">03</span>
+                <div class="beat-copy">
+                  <strong>Find a local trucker anywhere (e.g. Argentina)</strong>
+                  <span>Even in a small town you have never shipped to, our upcoming trucker directory makes it effortless.</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2B: FOR EVERYONE + ONE-CLICK SYNC (Interactive visual flow, zero tiles) -->
+      <section class="section section-everyone" id="simple">
+        <div class="container">
+          <div class="everyone-head reveal">
+            <span class="eyebrow">SIMPLE FOR ANYONE · USEFUL FOR EVERYONE</span>
+            <h2>So intuitive anyone can use it — built for real freight work.</h2>
+            <p class="story-sub">
+              Whether you are completely new to logistics or have spent thirty years on the tarmac
+              — young, experienced, or senior — FLOWSIXLOG puts visuals, clarity, and comfort first,
+              on your phone and on your computer.
+            </p>
+          </div>
+
+          <!-- Interactive one-click sync strip -->
+          <div class="sync-demo reveal" aria-label="Interactive illustration of one-click synchronization from quote to client approval">
+            <div class="sync-top">
+              <span class="sync-kicker">ONE-CLICK SYNCHRONIZATION · INTERACTIVE PREVIEW</span>
+              <button type="button" class="sync-btn" id="sync-trigger">
+                <span id="sync-btn-label">Simulate client “OK”</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="sync-track" id="sync-track" data-state="quote">
+              <div class="sync-node is-done">
+                <span class="sync-dot"></span>
+                <span class="sync-step">01</span>
+                <strong>Request received</strong>
+                <small>Dimensions &amp; route read cleanly</small>
+              </div>
+
+              <div class="sync-connector" aria-hidden="true"><span class="sync-connector-fill"></span></div>
+
+              <div class="sync-node is-done">
+                <span class="sync-dot"></span>
+                <span class="sync-step">02</span>
+                <strong>Quote sent</strong>
+                <small>Clear offer, zero retyping</small>
+              </div>
+
+              <div class="sync-connector is-live" aria-hidden="true"><span class="sync-connector-fill"></span></div>
+
+              <div class="sync-node" id="sync-node-ok">
+                <span class="sync-dot"></span>
+                <span class="sync-step">03</span>
+                <strong id="sync-ok-title">Waiting for client “OK”</strong>
+                <small id="sync-ok-sub">One click updates everything across the workspace</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="everyone-pillars reveal">
+            <div class="pillar-line">
+              <span class="pillar-tag">VISUAL &amp; PRACTICAL</span>
+              <p>Clear layouts and plain words — you understand the screen at a glance, without a manual.</p>
+            </div>
+            <div class="pillar-line">
+              <span class="pillar-tag">ALL AGES, ALL LEVELS</span>
+              <p>Generous buttons, readable text, light and dark themes — effortless for beginners, adults, seniors, and seasoned pros alike.</p>
+            </div>
+            <div class="pillar-line">
+              <span class="pillar-tag">MOBILE-FIRST &amp; DESKTOP</span>
+              <p>Designed for your phone in the warehouse or on the road, and just as smooth on a full office screen.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: WHAT ALREADY LIVES IN THE WORKSPACE (Open editorial chapters) -->
+      <section class="section" id="inside">
+        <div class="container editorial-split">
+          <div class="editorial-sticky reveal">
+            <span class="eyebrow">ALREADY BUILT IN THE WORKSPACE</span>
+            <h2>Everything you need to move a shipment forward.</h2>
+            <p class="editorial-intro">
+              We are keeping the full interface under wraps until every check is complete — here
+              are the core pillars already working inside FLOWSIXLOG.
+            </p>
+            <div class="mode-legend">
+              <span class="legend-item"><i class="dot-air"></i> Air cargo (IATA standards)</span>
+              <span class="legend-item"><i class="dot-road"></i> Road freight (kept separate)</span>
+            </div>
+          </div>
+
+          <ol class="chapter-list">
+            <li class="chapter-row reveal">
+              <div class="chapter-top">
+                <span class="chapter-num">01</span>
+                <span class="chapter-mode is-air">AIR CARGO</span>
+              </div>
+              <h3>Quotes &amp; carrier rate requests</h3>
+              <p>
+                Paste a customer’s message, calculate chargeable weight to IATA rules, and prepare
+                clean rate requests for your own carriers — without juggling spreadsheets or
+                retyping the same dimensions twice.
+              </p>
+            </li>
+
+            <li class="chapter-row reveal">
+              <div class="chapter-top">
+                <span class="chapter-num">02</span>
+                <span class="chapter-mode is-air">AIR CARGO</span>
+              </div>
+              <h3>3D ULD build-up &amp; freighter reference</h3>
+              <p>
+                Check aircraft doors, pallets, containers, and cargo airlines with sourced figures,
+                and visualize cargo build-up in 3D before you commit — built as a preparation aid,
+                with final load control always left to your operator.
+              </p>
+            </li>
+
+            <li class="chapter-row reveal">
+              <div class="chapter-top">
+                <span class="chapter-num">03</span>
+                <span class="chapter-mode is-road">ROAD FREIGHT</span>
+              </div>
+              <h3>3D truck loading &amp; weight balance</h3>
+              <p>
+                Plan vehicle loading in 3D, check stop order and centre of gravity, and handle
+                oversize checks — strictly separated from air cargo rules.
+              </p>
+            </li>
+
+            <li class="chapter-row reveal">
+              <div class="chapter-top">
+                <span class="chapter-num">04</span>
+                <span class="chapter-mode is-neutral">DAILY CONTEXT</span>
+              </div>
+              <h3>Live pulse, hub weather &amp; freight school</h3>
+              <p>
+                Fuel benchmarks, ECB exchange rates, live METAR/TAF hub alerts, logistics news, and
+                a practical school of sourced quizzes — all in one quiet place, with every source
+                and date shown honestly.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- SECTION 4: WHAT'S NEXT (Tinted horizon band, no boxes) -->
+      <section class="section section-next" id="next">
+        <div class="container editorial-split">
+          <div class="editorial-sticky reveal">
+            <span class="eyebrow">ON THE HORIZON</span>
+            <h2>What we are building next.</h2>
+            <p class="editorial-intro">
+              Step by step, shaped with real freight feedback. We only open a capability once its
+              numbers and sources hold up in the field.
+            </p>
+          </div>
+
+          <ul class="horizon-list">
+            <li class="horizon-row reveal">
+              <div class="horizon-meta">
+                <span class="horizon-badge is-progress">IN PROGRESS</span>
+              </div>
+              <div class="horizon-body">
+                <h3>Company workspaces</h3>
+                <p>
+                  Team accounts, managed users, and direct request exchanges inside FLOWSIXLOG.
+                </p>
+              </div>
+            </li>
+
+            <li class="horizon-row reveal">
+              <div class="horizon-meta">
+                <span class="horizon-badge is-next">NEXT PHASE</span>
+              </div>
+              <div class="horizon-body">
+                <h3>Trucker &amp; route directory</h3>
+                <p>
+                  Find regional road carriers, coverage areas, and regular routes — even in towns
+                  and countries you have never shipped to before.
+                </p>
+              </div>
+            </li>
+
+            <li class="horizon-row reveal">
+              <div class="horizon-meta">
+                <span class="horizon-badge is-next">NEXT PHASE</span>
+              </div>
+              <div class="horizon-body">
+                <h3>AWB checks, draft invoicing &amp; route weather</h3>
+                <p>
+                  Validate air waybills to IATA standards, prepare draft invoices from saved quotes,
+                  and spot weather disruptions along a corridor.
+                </p>
+              </div>
+            </li>
+
+            <li class="horizon-row reveal">
+              <div class="horizon-meta">
+                <span class="horizon-badge is-next">PLANNED</span>
+              </div>
+              <div class="horizon-body">
+                <h3>Modular access</h3>
+                <p>
+                  Pay only for the tools your team actually uses — simple, transparent, no bloat.
+                </p>
+              </div>
+            </li>
+
+            <li class="horizon-row reveal">
+              <div class="horizon-meta">
+                <span class="horizon-badge is-next">OPEN</span>
+              </div>
+              <div class="horizon-body">
+                <h3>And more — shaped by you</h3>
+                <p>
+                  Have a daily freight workflow you would like to simplify?
+                  <a href="#contact">Share your ideas with us</a> — our roadmap stays grounded in
+                  real field feedback.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 5: CONTACT -->
+      <section class="section section-contact" id="contact">
+        <div class="container contact-grid">
+          <div class="contact-info reveal">
+            <span class="eyebrow">CONTACT</span>
+            <h2>Let’s talk freight.</h2>
+            <p class="contact-lead">
+              Interested in early access for your team, have a question about FLOWSIXLOG, or want
+              to share a route or workflow you wish were simpler? Write to us directly.
+            </p>
+
+            <div class="direct-mail">
+              <span class="direct-mail-label">DIRECT E-MAIL</span>
+              <a class="direct-mail-address" href="mailto:request@flowsixlog.com">
+                request@flowsixlog.com
+              </a>
+              <button type="button" class="copy-btn" id="copy-email">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <span id="copy-email-label">Copy address</span>
+              </button>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contact-form" novalidate>
+            <!-- Anti-spam honeypot -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="company">Company <span class="opt">(optional)</span></label>
+                <input id="company" name="company" type="text" maxlength="120" autocomplete="organization" placeholder="Forwarder, carrier, shipper…" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Work e-mail</label>
+              <input id="email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@company.com" />
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                maxlength="2000"
+                placeholder="Tell us what you are looking for — early team access, a question, or a daily headache we can help solve."
+              ></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn-primary" id="submit-btn">Send message</button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <strong>FLOWSIXLOG</strong>
+          <span>Logistics made easy</span>
+        </div>
+        <div class="footer-right">
+          <a href="mailto:request@flowsixlog.com">request@flowsixlog.com</a>
+          <span class="mono-sep" aria-hidden="true">·</span>
+          <span>© 2026 FLOWSIXLOG</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+node_modules
+dist
+.vercel
+.env
+.env.*
+*.log
+# Raw uncompressed originals and replaced v1 drafts
+public/media/_raw/
+public/media/hero-cargo.mp4
+public/media/hero-tarmac-mobile.mp4
+public/media/department-sync.mp4
+public/media/department-sync.jpg
