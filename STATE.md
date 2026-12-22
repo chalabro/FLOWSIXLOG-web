@@ -1,10 +1,10 @@
 # FLOWSIXLOG-web — État du projet vitrine (`flowsixlog.com`)
 
-Dernière mise à jour : **21 déc. 2026** (par Gemini / Antigravity).
+Dernière mise à jour : **22 déc. 2026** (par Gemini / Antigravity).
 
 ## Où en est le projet
 - **Dossier local** : `C:\Users\Sammy Wey\Projets\FLOWSIXLOG-web` (séparé de l'app PWA `FLOWSIXLOG-gemini` pour ne toucher aucune branche ni la CI).
-- **Git / GitHub** : **`https://github.com/chalabro/FLOWSIXLOG-web`** (public, branche `main`, commit initial `2469e96`, `4,14 MiB` — originaux `_raw/` et anciennes vidéos `v1` exclus via `.gitignore`).
+- **Git / GitHub** : **`https://github.com/chalabro/FLOWSIXLOG-web`** (public, branche `main`, dernier commit `f05ecad` — initial `2469e96`, GEO `f553c8d`, grand format desktop `5544fab`, balise Google Search Console `f05ecad`). Champ *Website* mis à jour sur `https://flowsixlog.com`, description + topics ajoutés.
 - **Déploiement Vercel** : projet séparé **`flowsixlog-web`** (équipe `chalabro`, preset `Vite`, variables `RESEND_API_KEY` + `MAIL_FROM` en Production/Preview).
 - **En ligne** : **`https://flowsixlog.com`** (Production, HTTPS vérifié HTTP 200) · **`www.flowsixlog.com`** → redirection **`301`** vers `flowsixlog.com` · **`flowsixlog-web.vercel.app`**. (App PWA `flowsixlog.vercel.app` et DNS mail Zoho / `send.` 100 % intacts.)
 - **Aperçu local** :
@@ -52,7 +52,13 @@ https://docs.google.com/spreadsheets/d/1eK5rn4ZFuseqTLZuvWaDb_0bDLX90HA2ILbFo1MA
 - **Formulaire de contact `/api/contact`** : **test réel réussi le 21 déc. 2026** (e-mail bien reçu dans `request@flowsixlog.com`).
 - **GEO (agents IA & LLMs)** : ajouté le 21 déc. 2026 — `public/llms.txt`, `public/robots.txt` (autorise explicitement `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, `Bingbot` ; bloque `/api/`), `public/sitemap.xml`, `canonical`, OpenGraph / Twitter Card, et JSON-LD vérifié (`Organization`, `WebSite`, `SoftwareApplication`, `FAQPage`, zéro note ou chiffre inventé). `npm run build` vert.
 
+## Fait le 22 déc. 2026 (SEO & indexation)
+- **GitHub (`chalabro/FLOWSIXLOG-web`)** : `homepage` passé de `flowsixlog-web.vercel.app` à **`https://flowsixlog.com`**, description et topics (`air-cargo`, `road-freight`, `logistics`, `iata`) ajoutés.
+- **Google Search Console** : balise `<meta name="google-site-verification" ...>` ajoutée dans `index.html` (`f05ecad`, build vert, poussée sur `main`), propriété `https://flowsixlog.com/` validée, `sitemap.xml` envoyé et détecté, **indexation demandée**.
+- **Bing Webmaster Tools** : import depuis Google Search Console lancé (1 site + 1 sitemap détectés).
+
 ## Reste à faire
-1. Pousser le commit GEO (`STATE.md`, `index.html`, `public/llms.txt`, `public/robots.txt`, `public/sitemap.xml`) vers `chalabro/FLOWSIXLOG-web` (redéploiement Vercel automatique).
-2. *(Optionnel)* Soumettre `https://flowsixlog.com/sitemap.xml` dans Google Search Console et Bing Webmaster Tools.
-3. *(Optionnel)* Revoir la netteté des 4 vidéos compressées sur téléphone (`public/media/_raw/` contient les originaux bruts en cas de besoin de ré-encodage CRF 23).
+1. *(Optionnel)* Remplacer `logo` SVG du JSON-LD `Organization` par un PNG (`512×512`) et ajouter `sameAs` (GitHub / LinkedIn / YouTube).
+2. *(Optionnel)* Créer 1 à 3 pages dédiées citables par Google et les LLMs (ex. `/faq`, poids taxable IATA sourcé, dimensions ULD sourcées).
+3. *(Optionnel)* Revoir la netteté des 4 vidéos compressées sur téléphone (`public/media/_raw/` contient les originaux bruts en cas de besoin de ré-encodage CRF 22–24).
+4. *(Optionnel)* Créer les profils externes (page LinkedIn entreprise, vidéos sur YouTube) avec lien vers `https://flowsixlog.com`.
