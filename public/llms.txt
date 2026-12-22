@@ -1,0 +1,33 @@
+# FLOWSIXLOG
+
+> Freight information, finally in one place. All-in-one, mobile-first workspace for air cargo and road freight professionals — keeping air (IATA) and road rules strictly separated.
+
+FLOWSIXLOG is a visual, practical web workspace designed for everyday freight operations on both phones and desktops. It is currently completing final data and reference verification before opening broad access.
+
+## Core Principles
+
+- **Air cargo and road freight stay strictly separate.** IATA rules (TACT Rules, DGR, AWB standards, ULD specs) apply only to air cargo — never to road freight.
+- **Data honesty.** Missing figures are never invented. Reference data cites its source and date. Final load control and regulatory verification always remain with the operator.
+- **Mobile-first and desktop-friendly.** Built so anyone in freight — from a newcomer to a seasoned veteran — can work clearly from a phone or a desk.
+- **Interconnected tools.** Updates made once carry across Sales, Booking, Operations, and Drivers to reduce repetitive retyping and manual follow-up.
+
+## Capabilities Currently Built
+
+- **Quotes & carrier rate requests (Air cargo, IATA):** Parse pasted customer messages, calculate chargeable weight according to IATA rules, and prepare structured rate requests for carriers.
+- **3D ULD build-up & freighter reference (Air cargo):** Check sourced aircraft door dimensions, pallets, containers, and cargo airlines, with 3D build-up visualization as a preparation aid.
+- **3D truck loading & weight balance (Road freight):** Plan vehicle loading in 3D, stop order, center of gravity, and oversize checks — strictly separated from air cargo rules.
+- **Daily freight context:** Fuel benchmarks, ECB exchange rates, live METAR/TAF hub weather alerts, logistics news, and sourced freight quizzes.
+
+## On the Horizon
+
+- **Company workspaces:** Team accounts, managed users, and direct request exchanges inside FLOWSIXLOG.
+- **Trucker & route directory:** Find regional road carriers, coverage areas, and regular routes — even in towns and countries you have never shipped to before.
+- **AWB checks, draft invoicing & route weather:** Validate air waybills to IATA standards, prepare draft invoices from saved quotes, and spot weather disruptions along a corridor.
+- **Modular access:** Pay only for the tools your team actually uses.
+- **Open roadmap:** New workflows prioritized from real field feedback.
+
+## Access & Contact
+
+- Website: https://flowsixlog.com/
+- Contact e-mail: request@flowsixlog.com
+- Status: Final verification before opening broader access (contact us for inquiries or workflow ideas).

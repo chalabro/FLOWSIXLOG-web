@@ -4,8 +4,9 @@ Dernière mise à jour : **21 déc. 2026** (par Gemini / Antigravity).
 
 ## Où en est le projet
 - **Dossier local** : `C:\Users\Sammy Wey\Projets\FLOWSIXLOG-web` (séparé de l'app PWA `FLOWSIXLOG-gemini` pour ne toucher aucune branche ni la CI).
-- **Git / GitHub** : **pas encore initialisé** (aucun dépôt distant, aucune branche, aucun commit pour le moment).
-- **Déploiement Vercel** : **pas encore déployé** (aucune URL de production/aperçu en ligne).
+- **Git / GitHub** : **`https://github.com/chalabro/FLOWSIXLOG-web`** (public, branche `main`, commit initial `2469e96`, `4,14 MiB` — originaux `_raw/` et anciennes vidéos `v1` exclus via `.gitignore`).
+- **Déploiement Vercel** : projet séparé **`flowsixlog-web`** (équipe `chalabro`, preset `Vite`, variables `RESEND_API_KEY` + `MAIL_FROM` en Production/Preview).
+- **En ligne** : **`https://flowsixlog.com`** (Production, HTTPS vérifié HTTP 200) · **`www.flowsixlog.com`** → redirection **`301`** vers `flowsixlog.com` · **`flowsixlog-web.vercel.app`**. (App PWA `flowsixlog.vercel.app` et DNS mail Zoho / `send.` 100 % intacts.)
 - **Aperçu local** :
   ```powershell
   npm run preview -- --port 4188 --strictPort
@@ -48,10 +49,10 @@ https://docs.google.com/spreadsheets/d/1eK5rn4ZFuseqTLZuvWaDb_0bDLX90HA2ILbFo1MA
 - **Compression FFmpeg 9.1** (`H.264 / yuv420p / 1280px max / CRF 28 / +faststart / muet`) : **48,15 Mo → 2,04 Mo** au total (-96 %). Originaux bruts sauvegardés dans `public/media/_raw/`.
 - **Google Sheets FinOps (`Vidéos Kling AI`)** : mis à jour et relu (7 vidéos, **570 crédits**, **6,56 USD / 6,22 EUR**, solde restant **206 crédits**).
 
+- **Formulaire de contact `/api/contact`** : **test réel réussi le 21 déc. 2026** (e-mail bien reçu dans `request@flowsixlog.com`).
+- **GEO (agents IA & LLMs)** : ajouté le 21 déc. 2026 — `public/llms.txt`, `public/robots.txt` (autorise explicitement `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, `Bingbot` ; bloque `/api/`), `public/sitemap.xml`, `canonical`, OpenGraph / Twitter Card, et JSON-LD vérifié (`Organization`, `WebSite`, `SoftwareApplication`, `FAQPage`, zéro note ou chiffre inventé). `npm run build` vert.
+
 ## Reste à faire
-1. **Revoir visuellement la netteté** des 4 vidéos compressées si besoin (si une scène paraît trop compressée, on ré-encode depuis `public/media/_raw/` en CRF 23).
-2. **Déploiement `flowsixlog.com`** :
-   - Initialiser git et créer le dépôt GitHub `chalabro/FLOWSIXLOG-web`.
-   - Importer dans Vercel Pro avec `RESEND_API_KEY` et `MAIL_FROM=FLOWSIXLOG <login@send.flowsixlog.com>`.
-   - Attacher `flowsixlog.com` (et `www.flowsixlog.com`) **sans toucher** aux DNS mail existants (MX/TXT Zoho et sous-domaine `send.`).
-   - Tester l'envoi réel du formulaire `/api/contact` vers `request@flowsixlog.com`.
+1. Pousser le commit GEO (`STATE.md`, `index.html`, `public/llms.txt`, `public/robots.txt`, `public/sitemap.xml`) vers `chalabro/FLOWSIXLOG-web` (redéploiement Vercel automatique).
+2. *(Optionnel)* Soumettre `https://flowsixlog.com/sitemap.xml` dans Google Search Console et Bing Webmaster Tools.
+3. *(Optionnel)* Revoir la netteté des 4 vidéos compressées sur téléphone (`public/media/_raw/` contient les originaux bruts en cas de besoin de ré-encodage CRF 23).
