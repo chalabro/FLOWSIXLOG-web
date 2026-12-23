@@ -1,6 +1,6 @@
 # FLOWSIXLOG-web — État du projet vitrine (`flowsixlog.com`)
 
-Dernière mise à jour : **22 déc. 2026** (par Gemini / Antigravity).
+Dernière mise à jour : **23 déc. 2026** (par Gemini / Antigravity).
 
 ## Où en est le projet
 - **Dossier local** : `C:\Users\Sammy Wey\Projets\FLOWSIXLOG-web` (séparé de l'app PWA `FLOWSIXLOG-gemini` pour ne toucher aucune branche ni la CI).
@@ -59,6 +59,14 @@ https://docs.google.com/spreadsheets/d/1eK5rn4ZFuseqTLZuvWaDb_0bDLX90HA2ILbFo1MA
 - **Logo PNG + `sameAs` + bug favicon corrigé** : `public/favicon.svg` corrigé (courbe bleue tronquée à cause d'un point de contrôle Bézier manquant `260`), `public/logo-512.png` généré (512×512 PNG, utilisé comme `apple-touch-icon` et `Organization.logo` en `ImageObject`), `sameAs` ajouté vers `https://github.com/chalabro/FLOWSIXLOG-web`.
 - **Page dédiée `/faq/`** : `vite.config.ts` multi-page + `faq/index.html` (8 Q&R sourcées/honnêtes alignées avec `llms.txt`, `canonical`, OpenGraph, `BreadcrumbList` + `FAQPage` JSON-LD, accordéon natif `<details>`, thème clair/sombre), liens ajoutés dans header/footer, `sitemap.xml` et `llms.txt`. Build vert (`dist/index.html` + `dist/faq/index.html`).
 - **Ré-encodage vidéo haute netteté (FFmpeg 9.1)** : 4 vidéos actives ré-encodées depuis `public/media/_raw/` en `1600 px max / CRF 23 / preset slow / yuv420p / +faststart / muet` — **48,15 Mo → 6,37 Mo** (-87 %), beaucoup plus nettes sur mobile et grand écran desktop (Hero v2 : 1,68 Mo ; Scène 01 : 1,33 Mo ; Scène 02 v2 : 1,00 Mo ; Scène 03 : 2,36 Mo).
+
+## Fait le 23 déc. 2026 (polissage visuel, calculateur CHW & mise en ligne)
+- **Direction visuelle sobre & pro (sans look IA)** : angles carrés/nets sur photos, vidéos, boutons et champs ; suppression des pilules arrondies dans `#story` (remplacées par des repères fins à barre colorée) ; bandeau bas de la vidéo Hero bord à bord ; menu mobile (`360 px`) fonctionnel sur `/` et `/faq/` ; bouton `Send message` pleine largeur sur mobile ; contrastes `--text-3` renforcés et transition clair/sombre adoucie.
+- **Hero & copie honnête** : titre `Freight information, finally in` / **`one place.`** sur 2 lignes alignées (même largeur sur mobile `360 px` et desktop `1440 px`) ; suppression de la ligne redondante `WORKSPACE IN FINAL VERIFICATION` ; bloc `ACCESS STATUS · FINAL CHECKS` compact et clair (*« The FLOWSIXLOG app is coming your way… Interested in an early look? Request a demo below. »* — sans promesse « today ») ; CTA harmonisé sur **`Request a demo`** ; **`Market pulse, hub weather & freight school`**.
+- **Vidéos `#story`** : suppression de la tuile *Pause preview* (cliquer sur la vidéo active met en pause / relance, compteur `· PAUSED`) ; scène `02` reformulée sur le principe *« Entered once — never retyped »* (exemple parmi d’autres, ouvert à tout département).
+- **Calculateur CHW aérien (`#simple`, IATA `1:6000` uniquement)** : remplace l’ancienne démo *Simulate client “OK”* ; conversion métrique ↔ impérial (`cm / kg` ↔ `in / lb`) sans dérive d’arrondi (valeurs canoniques stockées en `cm / kg`), modes *Weight / pc* et *Total weight*, multi-lignes, 5 champs sur **une seule ligne** sur mobile `360 px`, bouton info **`i`** expliquant le poids taxable IATA (sans `166.67 kg/m³` dans la case Ratio), 3 principes de l’esprit FLOWSIXLOG conservés juste en dessous.
+- **Chapitre `03` (route) & feuille de route (`#next`)** : *« 3D truck loading & truck count »* mis à jour sur `/` et `/faq/` ; `#next` passé en **3 colonnes horizontales** (`IN PROGRESS`, `NEXT PHASE`, `PLANNED & OPEN`) pour casser la répétition avec `#inside`.
+- **Vérification navigateur** : vert sur `360 px` et `1440 px`, clair et sombre, `/` et `/faq/` (zéro débordement horizontal, correctif d’espacement `/faq/` appliqué). `npm run build` vert.
 
 ## Reste à faire
 1. *(Optionnel)* Vérifier `https://flowsixlog.com/faq/` et la netteté des vidéos en ligne sur téléphone et grand écran, et demander l'indexation de `/faq/` dans Google Search Console.

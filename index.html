@@ -178,10 +178,34 @@
             </svg>
           </button>
           <a class="header-contact-link" href="#contact">
-            <span>Get in touch</span>
+            <span>Request a demo</span>
           </a>
+          <button
+            type="button"
+            class="icon-btn menu-btn"
+            id="menu-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
         </div>
       </div>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#story">Example</a>
+          <a href="#inside">Inside</a>
+          <a href="#next">Next</a>
+          <a href="/faq/">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
     </header>
 
     <main id="main">
@@ -189,14 +213,9 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <div class="status-line">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>WORKSPACE IN FINAL VERIFICATION</span>
-            </div>
-
-            <h1>
-              Freight information,<br />
-              finally in <em>one place</em>.
+            <h1 class="hero-title">
+              <span class="hero-title-top">Freight information, finally in</span>
+              <em class="hero-title-accent">one place.</em>
             </h1>
 
             <p class="hero-lead">
@@ -206,7 +225,7 @@
             </p>
 
             <div class="hero-actions">
-              <a class="btn-primary" href="#contact">Get in touch</a>
+              <a class="btn-primary" href="#contact">Request a demo</a>
               <a class="btn-ghost" href="#story">
                 <span>See a real-world example</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -216,11 +235,15 @@
             </div>
 
             <div class="launch-note" role="note">
-              <span class="launch-note-label">ACCESS STATUS</span>
+              <span class="launch-note-label">
+                <span class="launch-note-dot" aria-hidden="true"></span>
+                <span>ACCESS STATUS · FINAL CHECKS</span>
+              </span>
               <p>
-                The connection between <strong>flowsixlog.com</strong> and our workspace is ready.
-                We are completing our final data and reference checks before opening access — we
-                would rather take the time to get every figure right than show approximations.
+                <strong>The FLOWSIXLOG app is coming your way</strong> — packed with air and road
+                freight tools built to make your day-to-day job easier. We are putting the final
+                touches on it before opening access here. Interested in an early look? Request a
+                demo below.
               </p>
             </div>
           </div>
@@ -268,7 +291,7 @@
           <span class="ticker-sep">/</span>
           <span>3D TRUCK LOADING</span>
           <span class="ticker-sep">/</span>
-          <span>HUB WEATHER &amp; PULSE</span>
+          <span>HUB WEATHER &amp; MARKET PULSE</span>
           <span class="ticker-sep">/</span>
           <span>FREIGHT SCHOOL</span>
           <span class="ticker-sep">/</span>
@@ -285,7 +308,7 @@
           <span class="ticker-sep">/</span>
           <span>3D TRUCK LOADING</span>
           <span class="ticker-sep">/</span>
-          <span>HUB WEATHER &amp; PULSE</span>
+          <span>HUB WEATHER &amp; MARKET PULSE</span>
           <span class="ticker-sep">/</span>
           <span>FREIGHT SCHOOL</span>
           <span class="ticker-sep">/</span>
@@ -305,10 +328,6 @@
                 never shipped to before.
               </p>
             </div>
-            <button type="button" class="reel-toggle" id="reel-toggle" aria-pressed="false">
-              <span class="reel-dot" aria-hidden="true"></span>
-              <span id="reel-toggle-label">Pause preview</span>
-            </button>
           </div>
 
           <div class="story-grid reveal">
@@ -368,16 +387,16 @@
                 </div>
 
                 <div class="story-frame" data-scene="1" hidden>
-                  <span class="frame-kicker is-air">ONE CLICK · INSTANT SYNC ACROSS DEPARTMENTS</span>
+                  <span class="frame-kicker is-air">ENTER ONCE · NEVER RETYPE · ANY DEPARTMENT</span>
                   <div class="frame-route">
-                    <span class="route-pill is-air">Sales · Sent</span>
+                    <span class="route-pill is-air">Request &amp; quote</span>
                     <span class="route-arrow" aria-hidden="true">→</span>
-                    <span class="route-pill is-road">Booking &amp; Ops · Synced</span>
+                    <span class="route-pill is-road">Accepted</span>
                     <span class="route-arrow" aria-hidden="true">→</span>
-                    <span class="route-pill is-good">Driver · Live update</span>
+                    <span class="route-pill is-good">All departments · 1 click</span>
                   </div>
                   <div class="frame-meta">
-                    <span>Connected tools pass every update automatically — reducing manual follow-up and workload for every other department.</span>
+                    <span>Just one example — once data enters the system, nobody retypes it and any team involved (Sales, Ops, Customs, Billing, Drivers, or anyone else) gets instant access.</span>
                   </div>
                 </div>
 
@@ -422,8 +441,8 @@
                 <div class="beat-progress"><span class="beat-fill"></span></div>
                 <span class="beat-num">02</span>
                 <div class="beat-copy">
-                  <strong>Lightning sync across departments</strong>
-                  <span>Because every tool inside FLOWSIXLOG is interconnected, one click updates Sales, Booking, Operations, and Drivers automatically — cutting repetitive work for every other department.</span>
+                  <strong>Entered once — never retyped</strong>
+                  <span>For example, from client request to negotiation and acceptance, one click gives every department involved instant access to the same data — no matter which teams or workflow you use.</span>
                 </div>
               </button>
 
@@ -446,57 +465,107 @@
         </div>
       </section>
 
-      <!-- SECTION 2B: FOR EVERYONE + ONE-CLICK SYNC (Interactive visual flow, zero tiles) -->
+      <!-- SECTION 2B: SIMPLE FOR ANYONE + REAL IATA 1:6000 CHW CALCULATOR -->
       <section class="section section-everyone" id="simple">
         <div class="container">
           <div class="everyone-head reveal">
-            <span class="eyebrow">SIMPLE FOR ANYONE · USEFUL FOR EVERYONE</span>
-            <h2>So intuitive anyone can use it — built for real freight work.</h2>
+            <span class="eyebrow">AIR CARGO · IATA 1:6000 · FREE PREPARATION AID</span>
+            <h2>Check chargeable weight in seconds.</h2>
             <p class="story-sub">
-              Whether you are completely new to logistics or have spent thirty years on the tarmac
-              — young, experienced, or senior — FLOWSIXLOG puts visuals, clarity, and comfort first,
-              on your phone and on your computer.
+              Just one quick check — inside FLOWSIXLOG, the same dimensions feed quotes, carrier
+              rate requests, 3D ULD build-up, and truck count. Switch freely between metric and
+              imperial with no sign-up.
             </p>
           </div>
 
-          <!-- Interactive one-click sync strip -->
-          <div class="sync-demo reveal" aria-label="Interactive illustration of one-click synchronization from quote to client approval">
-            <div class="sync-top">
-              <span class="sync-kicker">ONE-CLICK SYNCHRONIZATION · INTERACTIVE PREVIEW</span>
-              <button type="button" class="sync-btn" id="sync-trigger">
-                <span id="sync-btn-label">Simulate client “OK”</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-
-            <div class="sync-track" id="sync-track" data-state="quote">
-              <div class="sync-node is-done">
-                <span class="sync-dot"></span>
-                <span class="sync-step">01</span>
-                <strong>Request received</strong>
-                <small>Dimensions &amp; route read cleanly</small>
+          <!-- Real IATA 1:6000 Chargeable Weight Calculator (mobile-first, sharp editorial grid) -->
+          <div class="chw-tool reveal" id="chw-tool" aria-label="IATA air cargo chargeable weight calculator (1:6000)">
+            <div class="chw-toolbar">
+              <div class="chw-mode-label">
+                <i class="dot-air" aria-hidden="true"></i>
+                <span>AIR CARGO · IATA 1:6000</span>
               </div>
-
-              <div class="sync-connector" aria-hidden="true"><span class="sync-connector-fill"></span></div>
-
-              <div class="sync-node is-done">
-                <span class="sync-dot"></span>
-                <span class="sync-step">02</span>
-                <strong>Quote sent</strong>
-                <small>Clear offer, zero retyping</small>
-              </div>
-
-              <div class="sync-connector is-live" aria-hidden="true"><span class="sync-connector-fill"></span></div>
-
-              <div class="sync-node" id="sync-node-ok">
-                <span class="sync-dot"></span>
-                <span class="sync-step">03</span>
-                <strong id="sync-ok-title">Waiting for client “OK”</strong>
-                <small id="sync-ok-sub">One click updates everything across the workspace</small>
+              <div class="chw-switches">
+                <div class="chw-seg" role="group" aria-label="Unit system">
+                  <button type="button" class="chw-seg-btn is-active" data-unit="metric" aria-pressed="true">Metric (cm / kg)</button>
+                  <button type="button" class="chw-seg-btn" data-unit="imperial" aria-pressed="false">Imperial (in / lb)</button>
+                </div>
+                <div class="chw-seg" role="group" aria-label="Weight input mode">
+                  <button type="button" class="chw-seg-btn is-active" data-wtmode="piece" aria-pressed="true">Weight / pc</button>
+                  <button type="button" class="chw-seg-btn" data-wtmode="total" aria-pressed="false">Total weight</button>
+                </div>
               </div>
             </div>
+
+            <div class="chw-body">
+              <div class="chw-inputs">
+                <div class="chw-rows" id="chw-rows"></div>
+                <div class="chw-row-actions">
+                  <button type="button" class="chw-link-btn" id="chw-add-row">+ Add piece type</button>
+                  <button type="button" class="chw-link-btn is-muted" id="chw-reset">Reset</button>
+                </div>
+              </div>
+
+              <div class="chw-results" aria-live="polite">
+                <div class="chw-result-main">
+                  <span class="chw-res-label">CHARGEABLE WEIGHT (IATA 0.5 KG STEP)</span>
+                  <div class="chw-res-big" id="chw-out-chargeable">0.0 kg</div>
+                  <div class="chw-res-alt" id="chw-out-chargeable-alt">0.0 lb · Exact: 0.00 kg</div>
+                  <div class="chw-res-driver" id="chw-out-driver">Enter pieces, dimensions, and weight.</div>
+                </div>
+
+                <dl class="chw-metrics">
+                  <div class="chw-metric">
+                    <dt>Gross weight</dt>
+                    <dd id="chw-out-gross">0.00 kg</dd>
+                  </div>
+                  <div class="chw-metric">
+                    <dt>Volumetric weight</dt>
+                    <dd id="chw-out-vol">0.00 kg</dd>
+                  </div>
+                  <div class="chw-metric">
+                    <dt>Total volume</dt>
+                    <dd id="chw-out-cbm">0.000 m³</dd>
+                  </div>
+                  <div class="chw-metric">
+                    <dt class="chw-dt-info">
+                      <span>Ratio used</span>
+                      <button
+                        type="button"
+                        class="chw-info-btn"
+                        id="chw-ratio-info-btn"
+                        aria-label="Why air cargo uses chargeable weight and 1:6000"
+                        aria-expanded="false"
+                        aria-controls="chw-ratio-info"
+                        title="Explain 1:6000 & chargeable weight"
+                      >i</button>
+                    </dt>
+                    <dd>1:6000</dd>
+                  </div>
+                </dl>
+
+                <div class="chw-info-panel" id="chw-ratio-info" hidden>
+                  <strong>Why chargeable weight?</strong>
+                  <p>
+                    Aircraft are limited by both weight and space. A bulky, light shipment takes up
+                    cargo hold space that heavier freight could occupy. Under standard IATA air
+                    cargo rules, airlines therefore bill the higher of gross weight or volumetric
+                    weight (<code>L × W × H in cm ÷ 6000</code>), usually rounded up to the next
+                    0.5 kg.
+                  </p>
+                </div>
+
+                <div class="chw-cta-row">
+                  <span>Need full quotes, rate requests, or 3D ULD build-up?</span>
+                  <a href="#contact">Request a demo →</a>
+                </div>
+              </div>
+            </div>
+
+            <p class="chw-disclaimer">
+              Standard air cargo only (IATA 1:6000). Not for express couriers or road freight.
+              Rounded up to the next 0.5 kg per IATA convention — final carrier rating and load control apply.
+            </p>
           </div>
 
           <div class="everyone-pillars reveal">
@@ -564,10 +633,11 @@
                 <span class="chapter-num">03</span>
                 <span class="chapter-mode is-road">ROAD FREIGHT</span>
               </div>
-              <h3>3D truck loading &amp; weight balance</h3>
+              <h3>3D truck loading &amp; truck count</h3>
               <p>
-                Plan vehicle loading in 3D, check stop order and centre of gravity, and handle
-                oversize checks — strictly separated from air cargo rules.
+                Load cargo in 3D across different truck types and instantly calculate how many
+                trucks you need from the built-in regional vehicle specs — with stop order, centre
+                of gravity, and oversize checks, strictly separated from air cargo rules.
               </p>
             </li>
 
@@ -576,7 +646,7 @@
                 <span class="chapter-num">04</span>
                 <span class="chapter-mode is-neutral">DAILY CONTEXT</span>
               </div>
-              <h3>Live pulse, hub weather &amp; freight school</h3>
+              <h3>Market pulse, hub weather &amp; freight school</h3>
               <p>
                 Fuel benchmarks, ECB exchange rates, live METAR/TAF hub alerts, logistics news, and
                 a practical school of sourced quizzes — all in one quiet place, with every source
@@ -587,74 +657,62 @@
         </div>
       </section>
 
-      <!-- SECTION 4: WHAT'S NEXT (Tinted horizon band, no boxes) -->
+      <!-- SECTION 4: WHAT'S NEXT (Tinted horizon band, 3-column horizontal roadmap) -->
       <section class="section section-next" id="next">
-        <div class="container editorial-split">
-          <div class="editorial-sticky reveal">
+        <div class="container">
+          <div class="horizon-head reveal">
             <span class="eyebrow">ON THE HORIZON</span>
             <h2>What we are building next.</h2>
-            <p class="editorial-intro">
+            <p class="story-sub">
               Step by step, shaped with real freight feedback. We only open a capability once its
               numbers and sources hold up in the field.
             </p>
           </div>
 
-          <ul class="horizon-list">
-            <li class="horizon-row reveal">
-              <div class="horizon-meta">
+          <div class="horizon-grid">
+            <div class="horizon-col reveal">
+              <div class="horizon-col-head is-progress">
                 <span class="horizon-badge is-progress">IN PROGRESS</span>
               </div>
-              <div class="horizon-body">
+              <div class="horizon-item">
                 <h3>Company workspaces</h3>
                 <p>
                   Team accounts, managed users, and direct request exchanges inside FLOWSIXLOG.
                 </p>
               </div>
-            </li>
+            </div>
 
-            <li class="horizon-row reveal">
-              <div class="horizon-meta">
+            <div class="horizon-col reveal">
+              <div class="horizon-col-head is-next">
                 <span class="horizon-badge is-next">NEXT PHASE</span>
               </div>
-              <div class="horizon-body">
+              <div class="horizon-item">
                 <h3>Trucker &amp; route directory</h3>
                 <p>
                   Find regional road carriers, coverage areas, and regular routes — even in towns
                   and countries you have never shipped to before.
                 </p>
               </div>
-            </li>
-
-            <li class="horizon-row reveal">
-              <div class="horizon-meta">
-                <span class="horizon-badge is-next">NEXT PHASE</span>
-              </div>
-              <div class="horizon-body">
+              <div class="horizon-item">
                 <h3>AWB checks, draft invoicing &amp; route weather</h3>
                 <p>
                   Validate air waybills to IATA standards, prepare draft invoices from saved quotes,
                   and spot weather disruptions along a corridor.
                 </p>
               </div>
-            </li>
+            </div>
 
-            <li class="horizon-row reveal">
-              <div class="horizon-meta">
-                <span class="horizon-badge is-next">PLANNED</span>
+            <div class="horizon-col reveal">
+              <div class="horizon-col-head is-planned">
+                <span class="horizon-badge is-planned">PLANNED &amp; OPEN</span>
               </div>
-              <div class="horizon-body">
+              <div class="horizon-item">
                 <h3>Modular access</h3>
                 <p>
                   Pay only for the tools your team actually uses — simple, transparent, no bloat.
                 </p>
               </div>
-            </li>
-
-            <li class="horizon-row reveal">
-              <div class="horizon-meta">
-                <span class="horizon-badge is-next">OPEN</span>
-              </div>
-              <div class="horizon-body">
+              <div class="horizon-item">
                 <h3>And more — shaped by you</h3>
                 <p>
                   Have a daily freight workflow you would like to simplify?
@@ -662,8 +720,8 @@
                   real field feedback.
                 </p>
               </div>
-            </li>
-          </ul>
+            </div>
+          </div>
         </div>
       </section>
 
