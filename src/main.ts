@@ -228,7 +228,6 @@ function initChwCalculator() {
   const FT3_PER_M3 = 35.3146667215;
 
   type Unit = "metric" | "imperial";
-  type WeightMode = "piece" | "total";
 
   interface RowData {
     id: number;
@@ -237,14 +236,13 @@ function initChwCalculator() {
     lCm: number | null;
     wCm: number | null;
     hCm: number | null;
-    wtKg: number | null;
+    wtPcKg: number | null;
   }
 
   let unit: Unit = "metric";
-  let wtMode: WeightMode = "piece";
   let nextId = 2;
   // Standard Euro-pallet example so the calculator is immediately meaningful on arrival
-  let rows: RowData[] = [{ id: 1, pcs: "2", lCm: 120, wCm: 80, hCm: 100, wtKg: 180 }];
+  let rows: RowData[] = [{ id: 1, pcs: "2", lCm: 120, wCm: 80, hCm: 100, wtPcKg: 180 }];
 
   const fmt = (n: number, d = 2) =>
     n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -281,14 +279,14 @@ function initChwCalculator() {
       const lCm = r.lCm ?? 0;
       const wCm = r.wCm ?? 0;
       const hCm = r.hCm ?? 0;
-      const wtKg = r.wtKg ?? 0;
+      const wtPcKg = r.wtPcKg ?? 0;
 
       if (lCm > 0 && wCm > 0 && hCm > 0) {
         totalVolM3 += (lCm * wCm * hCm * pcs) / 1_000_000;
         validRows += 1;
       }
-      if (wtKg > 0) {
-        totalGrossKg += wtMode === "piece" ? wtKg * pcs : wtKg;
+      if (wtPcKg > 0) {
+        totalGrossKg += wtPcKg * pcs;
         validRows += 1;
       }
     }
@@ -339,11 +337,12 @@ function initChwCalculator() {
     const wtU = isImp ? "lb" : "kg";
     const dimFactor = isImp ? 1 / CM_PER_IN : 1;
     const wtFactor = isImp ? LB_PER_KG : 1;
-    const wtLabel = wtMode === "piece" ? `Wt/pc (${wtU})` : `Total wt (${wtU})`;
 
     rowsWrap.innerHTML = rows
-      .map(
-        (r, i) => `
+      .map((r, i) => {
+        const pcsNum = Math.floor(parsePos(r.pcs));
+        const wtTtlKg = r.wtPcKg !== null && pcsNum > 0 ? r.wtPcKg * pcsNum : null;
+        return `
       <div class="chw-row" data-id="${r.id}">
         <label class="chw-field">
           <span>Pcs</span>
@@ -361,13 +360,17 @@ function initChwCalculator() {
           <span>H (${dimU})</span>
           <input type="text" inputmode="decimal" data-field="h" value="${formatFromCanonical(r.hCm, dimFactor, 1)}" placeholder="${isImp ? "39" : "100"}" aria-label="Row ${i + 1} height in ${dimU}" />
         </label>
-        <label class="chw-field chw-field-wt">
-          <span>${wtLabel}</span>
-          <input type="text" inputmode="decimal" data-field="wt" value="${formatFromCanonical(r.wtKg, wtFactor, 1)}" placeholder="100" aria-label="Row ${i + 1} weight in ${wtU}" />
+        <label class="chw-field">
+          <span>Wt/pc (${wtU})</span>
+          <input type="text" inputmode="decimal" data-field="wtpc" value="${formatFromCanonical(r.wtPcKg, wtFactor, 1)}" placeholder="180" aria-label="Row ${i + 1} weight per piece in ${wtU}" />
+        </label>
+        <label class="chw-field">
+          <span>Wt/ttl (${wtU})</span>
+          <input type="text" inputmode="decimal" data-field="wtttl" value="${formatFromCanonical(wtTtlKg, wtFactor, 1)}" placeholder="360" aria-label="Row ${i + 1} total weight in ${wtU}" />
         </label>
         <button type="button" class="chw-remove" data-remove="${r.id}" aria-label="Remove row ${i + 1}" ${rows.length <= 1 ? "hidden" : ""}>×</button>
-      </div>`
-      )
+      </div>`;
+      })
       .join("");
 
     rowsWrap.querySelectorAll<HTMLInputElement>("input").forEach(input => {
@@ -376,17 +379,42 @@ function initChwCalculator() {
         const id = Number(rowEl?.dataset.id);
         const field = input.dataset.field;
         const target = rows.find(r => r.id === id);
-        if (!target || !field) return;
+        if (!target || !field || !rowEl) return;
+
+        const isImpNow = unit === "imperial";
+        const wtFactorNow = isImpNow ? LB_PER_KG : 1;
 
         if (field === "pcs") {
           target.pcs = input.value;
+          const pcsNow = Math.floor(parsePos(target.pcs));
+          const ttlInput = rowEl.querySelector<HTMLInputElement>('[data-field="wtttl"]');
+          if (ttlInput) {
+            const ttlKg = target.wtPcKg !== null && pcsNow > 0 ? target.wtPcKg * pcsNow : null;
+            ttlInput.value = formatFromCanonical(ttlKg, wtFactorNow, 1);
+          }
         } else {
           const parsed = parseOptPos(input.value);
-          const isImpNow = unit === "imperial";
           if (field === "l") target.lCm = parsed === null ? null : isImpNow ? parsed * CM_PER_IN : parsed;
           if (field === "w") target.wCm = parsed === null ? null : isImpNow ? parsed * CM_PER_IN : parsed;
           if (field === "h") target.hCm = parsed === null ? null : isImpNow ? parsed * CM_PER_IN : parsed;
-          if (field === "wt") target.wtKg = parsed === null ? null : isImpNow ? parsed * KG_PER_LB : parsed;
+          if (field === "wtpc") {
+            target.wtPcKg = parsed === null ? null : isImpNow ? parsed * KG_PER_LB : parsed;
+            const pcsNow = Math.floor(parsePos(target.pcs));
+            const ttlInput = rowEl.querySelector<HTMLInputElement>('[data-field="wtttl"]');
+            if (ttlInput) {
+              const ttlKg = target.wtPcKg !== null && pcsNow > 0 ? target.wtPcKg * pcsNow : null;
+              ttlInput.value = formatFromCanonical(ttlKg, wtFactorNow, 1);
+            }
+          }
+          if (field === "wtttl") {
+            const pcsNow = Math.max(1, Math.floor(parsePos(target.pcs)));
+            const ttlKg = parsed === null ? null : isImpNow ? parsed * KG_PER_LB : parsed;
+            target.wtPcKg = ttlKg === null ? null : ttlKg / pcsNow;
+            const pcInput = rowEl.querySelector<HTMLInputElement>('[data-field="wtpc"]');
+            if (pcInput) {
+              pcInput.value = formatFromCanonical(target.wtPcKg, wtFactorNow, 1);
+            }
+          }
         }
         compute();
       });
@@ -418,29 +446,14 @@ function initChwCalculator() {
     });
   });
 
-  root.querySelectorAll<HTMLButtonElement>("[data-wtmode]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const next = btn.dataset.wtmode as WeightMode;
-      if (next === wtMode) return;
-      wtMode = next;
-      root.querySelectorAll<HTMLButtonElement>("[data-wtmode]").forEach(b => {
-        const active = b.dataset.wtmode === wtMode;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", active ? "true" : "false");
-      });
-      renderRows();
-      compute();
-    });
-  });
-
   addBtn.addEventListener("click", () => {
-    rows.push({ id: nextId++, pcs: "1", lCm: null, wCm: null, hCm: null, wtKg: null });
+    rows.push({ id: nextId++, pcs: "1", lCm: null, wCm: null, hCm: null, wtPcKg: null });
     renderRows();
     compute();
   });
 
   resetBtn.addEventListener("click", () => {
-    rows = [{ id: nextId++, pcs: "1", lCm: null, wCm: null, hCm: null, wtKg: null }];
+    rows = [{ id: nextId++, pcs: "1", lCm: null, wCm: null, hCm: null, wtPcKg: null }];
     renderRows();
     compute();
   });
@@ -611,6 +624,157 @@ function initMobileMenu() {
   });
 }
 
+function initPricingIdea() {
+  const form = document.getElementById("pricing-idea-form") as HTMLFormElement | null;
+  const status = document.getElementById("pi-status");
+  const submitBtn = document.getElementById("pi-submit-btn") as HTMLButtonElement | null;
+  if (!form || !status || !submitBtn) return;
+
+  const loadedAt = Date.now();
+
+  const setStatus = (text: string, kind: "idle" | "good" | "err") => {
+    status.textContent = text;
+    status.className = `form-status${kind === "good" ? " is-good" : kind === "err" ? " is-err" : ""}`;
+  };
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const message = String(data.get("message") ?? "").trim();
+    const emailRaw = String(data.get("email") ?? "").trim();
+    const website = String(data.get("website") ?? "").trim();
+
+    if (!message) {
+      setStatus("Please write a short note before sending.", "err");
+      return;
+    }
+    if (emailRaw && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailRaw)) {
+      setStatus("Please enter a valid e-mail address (or leave it blank).", "err");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    setStatus("", "idle");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: emailRaw ? "Pricing idea" : "Anonymous pricing idea",
+          company: "Pricing page",
+          email: emailRaw || CONTACT_EMAIL,
+          message,
+          website,
+          elapsedMs: Date.now() - loadedAt
+        })
+      });
+
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !body.ok) {
+        setStatus(
+          body.error || `Could not send right now — you can write directly to ${CONTACT_EMAIL}.`,
+          "err"
+        );
+        return;
+      }
+
+      form.reset();
+      setStatus("Thank you — sent straight to us.", "good");
+    } catch {
+      setStatus(`Network error — you can write directly to ${CONTACT_EMAIL}.`, "err");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send idea";
+    }
+  });
+}
+
+function initStayNotified() {
+  const toggle = document.getElementById("notify-toggle");
+  const panel = document.getElementById("notify-panel") as HTMLFormElement | null;
+  const emailInput = document.getElementById("pn-email") as HTMLInputElement | null;
+  const status = document.getElementById("pn-status");
+  const submitBtn = document.getElementById("pn-submit-btn") as HTMLButtonElement | null;
+  if (!toggle || !panel || !emailInput || !status || !submitBtn) return;
+
+  const loadedAt = Date.now();
+  const defaultNote = "One e-mail when plans and access open. No spam.";
+
+  const setStatus = (text: string, kind: "idle" | "good" | "err") => {
+    status.textContent = text;
+    status.className = `notify-note${kind === "good" ? " is-good" : kind === "err" ? " is-err" : ""}`;
+  };
+
+  toggle.addEventListener("click", () => {
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    toggle.setAttribute("aria-expanded", opening ? "true" : "false");
+    if (opening) {
+      setStatus(defaultNote, "idle");
+      emailInput.focus();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !panel.hidden) {
+      panel.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+    }
+  });
+
+  panel.addEventListener("submit", async event => {
+    event.preventDefault();
+    const data = new FormData(panel);
+    const email = String(data.get("email") ?? "").trim();
+    const website = String(data.get("website") ?? "").trim();
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus("Please enter a valid e-mail address.", "err");
+      emailInput.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    setStatus("", "idle");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Stay notified",
+          company: "Pricing page",
+          email,
+          message: `Please notify ${email} when FLOWSIXLOG plans and access open.`,
+          website,
+          elapsedMs: Date.now() - loadedAt
+        })
+      });
+
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !body.ok) {
+        setStatus(
+          body.error || `Could not save right now — you can write directly to ${CONTACT_EMAIL}.`,
+          "err"
+        );
+        return;
+      }
+
+      panel.reset();
+      setStatus("You’re on the list — we’ll e-mail you when plans and access open.", "good");
+    } catch {
+      setStatus(`Network error — you can write directly to ${CONTACT_EMAIL}.`, "err");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Notify me";
+    }
+  });
+}
+
 initTheme();
 initMobileMenu();
 initHeroVideo();
@@ -620,3 +784,5 @@ initChwCalculator();
 initScrollReveal();
 initCopyEmail();
 initContactForm();
+initPricingIdea();
+initStayNotified();

@@ -4,7 +4,7 @@ Dernière mise à jour : **23 déc. 2026** (par Gemini / Antigravity).
 
 ## Où en est le projet
 - **Dossier local** : `C:\Users\Sammy Wey\Projets\FLOWSIXLOG-web` (séparé de l'app PWA `FLOWSIXLOG-gemini` pour ne toucher aucune branche ni la CI).
-- **Git / GitHub** : **`https://github.com/chalabro/FLOWSIXLOG-web`** (public, branche `main`, dernier commit `f05ecad` — initial `2469e96`, GEO `f553c8d`, grand format desktop `5544fab`, balise Google Search Console `f05ecad`). Champ *Website* mis à jour sur `https://flowsixlog.com`, description + topics ajoutés.
+- **Git / GitHub** : **`https://github.com/chalabro/FLOWSIXLOG-web`** (public, branche `main`, déploiement automatique Vercel depuis `main` ; modifications préparées sur `feat/visual-polish` puis fusionnées dans `main`). Champ *Website* mis à jour sur `https://flowsixlog.com`, description + topics ajoutés.
 - **Déploiement Vercel** : projet séparé **`flowsixlog-web`** (équipe `chalabro`, preset `Vite`, variables `RESEND_API_KEY` + `MAIL_FROM` en Production/Preview).
 - **En ligne** : **`https://flowsixlog.com`** (Production, HTTPS vérifié HTTP 200) · **`www.flowsixlog.com`** → redirection **`301`** vers `flowsixlog.com` · **`flowsixlog-web.vercel.app`**. (App PWA `flowsixlog.vercel.app` et DNS mail Zoho / `send.` 100 % intacts.)
 - **Aperçu local** :
@@ -68,7 +68,20 @@ https://docs.google.com/spreadsheets/d/1eK5rn4ZFuseqTLZuvWaDb_0bDLX90HA2ILbFo1MA
 - **Chapitre `03` (route) & feuille de route (`#next`)** : *« 3D truck loading & truck count »* mis à jour sur `/` et `/faq/` ; `#next` passé en **3 colonnes horizontales** (`IN PROGRESS`, `NEXT PHASE`, `PLANNED & OPEN`) pour casser la répétition avec `#inside`.
 - **Vérification navigateur** : vert sur `360 px` et `1440 px`, clair et sombre, `/` et `/faq/` (zéro débordement horizontal, correctif d’espacement `/faq/` appliqué). `npm run build` vert.
 
+## Fait le 23 déc. 2026 (suite : /about/, /pricing/, chapitre 05 & calculateur CHW 6 colonnes)
+- **Nouvelles pages multi-pages** (`vite.config.ts`, `sitemap.xml`, `llms.txt`) :
+  - **`/about/`** : page écrite après interview — fait par des pros pour les pros et nouveaux entrants, séparation air IATA ≠ route, pour tous les métiers/écoles/niveaux jusqu’au C-level, origine Freight School, feuille de route coopérative.
+  - **`/pricing/`** : sans flou, sobre — 3 colonnes `FREE` / `INDIVIDUAL` / `COMPANIES & ENTITIES` avec noms en grand et `TBA` petit en dessous ; en bas sur la même ligne : bouton *Stay notified* (1 champ e-mail inline relié à `/api/contact`) + zone libre *Share a pricing idea* avec e-mail facultatif.
+- **Navigation partout** (desktop, menu mobile, footer) : `Example · About · Pricing · FAQ · Contact`.
+- **Typographie** : petits titres et étiquettes passés en `Manrope` gras (`DM Mono` gardée uniquement pour les chiffres, codes et e-mails).
+- **Accueil (`/`)** :
+  - Nouveau chapitre **`05 · ACTIVITY & INSIGHTS`** (statistiques intégrées issues du travail quotidien) + mention dans `/about/` et `llms.txt`.
+  - Ticker défilant réorganisé : `3D ULD BUILD-UP` et `3D TRUCK LOADING` côte à côte, `WORLDWIDE CARGO AIRLINES DIRECTORY` et `WORLDWIDE TRUCKER DIRECTORY` séparés.
+  - Formulaire `#contact` : `Company or entity` (sans `(optional)`, placeholder raccourci) et `E-mail`.
+  - Calculateur CHW IATA `1:6000` : 6 cases sur une seule ligne (`Pcs`, `L`, `W`, `H`, `Wt/pc`, `Wt/ttl`) synchronisées en direct (bouton de bascule supprimé).
+- **Vérification mobile 360 px (clair et sombre)** : zéro débordement horizontal, synchronisation bidirectionnelle `Pcs` / `Wt/pc` / `Wt/ttl` vérifiée ; correctif CSS appliqué pour afficher `Wt/pc (kg|lb)` et `Wt/ttl (kg|lb)` en entier sans ellipsis et donner plus d’aisance aux décimales Impériales (`padding: 0 2px`, `font-size: 12px`).
+
 ## Reste à faire
-1. *(Optionnel)* Vérifier `https://flowsixlog.com/faq/` et la netteté des vidéos en ligne sur téléphone et grand écran, et demander l'indexation de `/faq/` dans Google Search Console.
+1. *(Optionnel)* Demander l'indexation de `/about/`, `/pricing/` et `/faq/` dans Google Search Console.
 2. *(Optionnel)* Ajouter un guide thématique sourcé (ex. calcul de poids taxable aérien IATA ou dimensions ULD sourcées).
 3. *(Optionnel)* Créer les profils externes (page LinkedIn entreprise, vidéos sur YouTube) avec lien vers `https://flowsixlog.com` et les ajouter à `sameAs`.

@@ -17,6 +17,7 @@ FLOWSIXLOG is a visual, practical web workspace designed for everyday freight op
 - **3D ULD build-up & freighter reference (Air cargo):** Check sourced aircraft door dimensions, pallets, containers, and cargo airlines, with 3D build-up visualization as a preparation aid.
 - **3D truck loading & weight balance (Road freight):** Plan vehicle loading in 3D, stop order, center of gravity, and oversize checks — strictly separated from air cargo rules.
 - **Daily freight context:** Fuel benchmarks, ECB exchange rates, live METAR/TAF hub weather alerts, logistics news, and sourced freight quizzes.
+- **Activity statistics:** Clear operational metrics generated automatically from daily workspace use (requests sent, quotes answered, activity by airport or route, and team workload) for managers and leadership.
 
 ## On the Horizon
 
@@ -29,6 +30,8 @@ FLOWSIXLOG is a visual, practical web workspace designed for everyday freight op
 ## Access & Contact
 
 - Website: https://flowsixlog.com/
+- About: https://flowsixlog.com/about/
+- Pricing: https://flowsixlog.com/pricing/ (modular pricing coming soon; free entry option planned)
 - FAQ: https://flowsixlog.com/faq/
 - Contact e-mail: request@flowsixlog.com
 - Source repository: https://github.com/chalabro/FLOWSIXLOG-web
