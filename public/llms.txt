@@ -10,6 +10,7 @@ FLOWSIXLOG is a visual, practical web workspace designed for everyday freight op
 - **Data honesty.** Missing figures are never invented. Reference data cites its source and date. Final load control and regulatory verification always remain with the operator.
 - **Mobile-first and desktop-friendly.** Built so anyone in freight — from a newcomer to a seasoned veteran — can work clearly from a phone or a desk.
 - **Interconnected tools.** Updates made once carry across Sales, Booking, Operations, and Drivers to reduce repetitive retyping and manual follow-up.
+- **No scraped or invented carrier rates.** FLOWSIXLOG is not a freight broker or live price-comparison site. Today, teams use their own rate sheets and contacts; as airlines and road carriers join, they can connect and reply with their own rates directly inside the workspace.
 
 ## Capabilities Currently Built
 
