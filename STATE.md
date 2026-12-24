@@ -80,6 +80,10 @@ https://docs.google.com/spreadsheets/d/1eK5rn4ZFuseqTLZuvWaDb_0bDLX90HA2ILbFo1MA
   - Formulaire `#contact` : `Company or entity` (sans `(optional)`, placeholder raccourci) et `E-mail`.
   - Calculateur CHW IATA `1:6000` : 6 cases sur une seule ligne (`Pcs`, `L`, `W`, `H`, `Wt/pc`, `Wt/ttl`) synchronisées en direct (bouton de bascule supprimé).
 - **Vérification mobile 360 px (clair et sombre)** : zéro débordement horizontal, synchronisation bidirectionnelle `Pcs` / `Wt/pc` / `Wt/ttl` vérifiée ; correctif CSS appliqué pour afficher `Wt/pc (kg|lb)` et `Wt/ttl (kg|lb)` en entier sans ellipsis et donner plus d’aisance aux décimales Impériales (`padding: 0 2px`, `font-size: 12px`).
+- **Branche `feat/clarity-rates-audience` (clarté, ton humain & pop-up bêta)** :
+  - **Origine des tarifs & public cible** : phrase du Hero clarifiée (pros du fret, expéditeurs, débutants, étudiants, écoles), chapitre `01` précisant que FLOWSIXLOG n’aspire ni n’invente de tarifs compagnies (aujourd’hui vos propres grilles et contacts ; demain connexion directe des transporteurs), nouvelle Q&R dans `/faq/` (*« Where do airline and carrier rates come from? »*, accordéon + JSON-LD) et point ajouté dans `public/llms.txt`.
+  - **Style humain** : suppression des tirets longs `—` au milieu des phrases sur les 4 pages HTML et `llms.txt`.
+  - **Bouton `Try the beta` + pop-up floutée** : boîte `ACCESS STATUS` retirée du flux ; bouton `Try the beta` dans le Hero ouvrant une modale avec arrière-plan flouté (`8 px`), date annoncée **March 1, 2027** et formulaire e-mail relié à `/api/contact`. Vérifié à `1440×900` et `360×800` (clair et sombre).
 
 ## Reste à faire
 1. *(Optionnel)* Demander l'indexation de `/about/`, `/pricing/` et `/faq/` dans Google Search Console.
