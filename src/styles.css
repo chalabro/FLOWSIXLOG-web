@@ -488,7 +488,9 @@ h1 em {
 .beta-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(12, 18, 26, 0.62);
+  background: rgba(12, 18, 26, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .beta-modal-panel {
