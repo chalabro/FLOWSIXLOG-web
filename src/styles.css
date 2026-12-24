@@ -471,6 +471,159 @@ h1 em {
   color: var(--text);
 }
 
+/* Beta access modal */
+.beta-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.beta-modal[hidden] {
+  display: none;
+}
+
+.beta-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 18, 26, 0.62);
+}
+
+.beta-modal-panel {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  padding: 28px 26px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent-2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.beta-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.beta-modal-close:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.beta-modal-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-2);
+  margin-bottom: 10px;
+}
+
+.beta-modal-panel h2 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 4vw, 27px);
+  line-height: 1.18;
+  color: var(--text);
+}
+
+.beta-modal-copy {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--text-2);
+}
+
+.beta-modal-copy strong {
+  color: var(--text);
+}
+
+.beta-modal-form {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.beta-modal-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.beta-modal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.beta-modal-row input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14.5px;
+}
+
+.beta-modal-row input:focus {
+  border-color: var(--accent-2);
+}
+
+.beta-modal-row .btn-primary {
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+}
+
+@media (min-width: 480px) {
+  .beta-modal-row {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .beta-modal-row .btn-primary {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+.beta-modal-status {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.beta-modal-status.is-good {
+  color: var(--good);
+  font-weight: 600;
+}
+
+.beta-modal-status.is-err {
+  color: var(--err);
+  font-weight: 600;
+}
+
 /* Hero Documentary Photo */
 .hero-media {
   margin: 0;

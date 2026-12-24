@@ -225,7 +225,9 @@
             </p>
 
             <div class="hero-actions">
-              <a class="btn-primary" href="#contact">Request a demo</a>
+              <button type="button" class="btn-primary" id="beta-open-btn" aria-haspopup="dialog" aria-controls="beta-modal">
+                Try the beta
+              </button>
               <a class="btn-ghost" href="#story">
                 <span>See a real-world example</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -739,19 +741,6 @@
               to share a route or workflow you wish were simpler? Write to us directly.
             </p>
 
-            <div class="launch-note" role="note">
-              <span class="launch-note-label">
-                <span class="launch-note-dot" aria-hidden="true"></span>
-                <span>ACCESS STATUS · FINAL CHECKS</span>
-              </span>
-              <p>
-                <strong>The FLOWSIXLOG app is coming your way</strong>, packed with air and road
-                freight tools built to make your day-to-day job easier. We are putting the final
-                touches on it before opening access here. Interested in an early look? Request a
-                demo using the form.
-              </p>
-            </div>
-
             <div class="direct-mail">
               <span class="direct-mail-label">DIRECT E-MAIL</span>
               <a class="direct-mail-address" href="mailto:request@flowsixlog.com">
@@ -810,6 +799,49 @@
         </div>
       </section>
     </main>
+
+    <!-- Beta access modal -->
+    <div class="beta-modal" id="beta-modal" role="dialog" aria-modal="true" aria-labelledby="beta-modal-title" hidden>
+      <div class="beta-modal-backdrop" data-beta-close></div>
+      <div class="beta-modal-panel" role="document">
+        <button type="button" class="beta-modal-close" data-beta-close aria-label="Close">×</button>
+        <span class="beta-modal-kicker">
+          <span class="launch-note-dot" aria-hidden="true"></span>
+          <span>BETA ACCESS · MARCH 1, 2027</span>
+        </span>
+        <h2 id="beta-modal-title">Help us test the beta.</h2>
+        <p class="beta-modal-copy">
+          The FLOWSIXLOG beta is scheduled to open by <strong>March 1, 2027</strong>. Some tools
+          are still being finished, and we want honest feedback from the field before full launch.
+        </p>
+        <p class="beta-modal-copy">
+          Enter your e-mail below and we will send your access link as soon as it opens. If we
+          are ready ahead of schedule, you will hear from us even sooner.
+        </p>
+        <form class="beta-modal-form" id="beta-form" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="beta-website">Website</label>
+            <input id="beta-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <label class="beta-modal-label" for="beta-email">Your e-mail</label>
+          <div class="beta-modal-row">
+            <input
+              id="beta-email"
+              name="email"
+              type="email"
+              required
+              maxlength="160"
+              autocomplete="email"
+              placeholder="you@example.com"
+            />
+            <button type="submit" class="btn-primary" id="beta-submit-btn">Join the beta</button>
+          </div>
+          <p class="beta-modal-status" id="beta-status" role="status" aria-live="polite">
+            No spam. Just one e-mail when beta access opens.
+          </p>
+        </form>
+      </div>
+    </div>
 
     <footer class="site-footer">
       <div class="container footer-inner">

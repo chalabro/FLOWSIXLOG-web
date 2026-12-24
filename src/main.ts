@@ -775,6 +775,99 @@ function initStayNotified() {
   });
 }
 
+function initBetaModal() {
+  const openBtn = document.getElementById("beta-open-btn");
+  const modal = document.getElementById("beta-modal");
+  const form = document.getElementById("beta-form") as HTMLFormElement | null;
+  const emailInput = document.getElementById("beta-email") as HTMLInputElement | null;
+  const status = document.getElementById("beta-status");
+  const submitBtn = document.getElementById("beta-submit-btn") as HTMLButtonElement | null;
+  if (!openBtn || !modal || !form || !emailInput || !status || !submitBtn) return;
+
+  const loadedAt = Date.now();
+  const defaultNote = "No spam. Just one e-mail when beta access opens.";
+
+  const setStatus = (text: string, kind: "idle" | "good" | "err") => {
+    status.textContent = text;
+    status.className = `beta-modal-status${kind === "good" ? " is-good" : kind === "err" ? " is-err" : ""}`;
+  };
+
+  const closeModal = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    openBtn.focus();
+  };
+
+  const openModal = () => {
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    setStatus(defaultNote, "idle");
+    emailInput.focus();
+  };
+
+  openBtn.addEventListener("click", openModal);
+
+  modal.querySelectorAll("[data-beta-close]").forEach(el => {
+    el.addEventListener("click", closeModal);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !modal.hidden) {
+      closeModal();
+    }
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const email = String(data.get("email") ?? "").trim();
+    const website = String(data.get("website") ?? "").trim();
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus("Please enter a valid e-mail address.", "err");
+      emailInput.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    setStatus("", "idle");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Beta signup",
+          company: "Home page (Try the beta)",
+          email,
+          message: `Beta test request from ${email} (target opening: March 1, 2027).`,
+          website,
+          elapsedMs: Date.now() - loadedAt
+        })
+      });
+
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !body.ok) {
+        setStatus(
+          body.error || `Could not save right now. You can write directly to ${CONTACT_EMAIL}.`,
+          "err"
+        );
+        return;
+      }
+
+      form.reset();
+      setStatus("You are on the beta list. We will e-mail you as soon as access opens.", "good");
+    } catch {
+      setStatus(`Network error. You can write directly to ${CONTACT_EMAIL}.`, "err");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Join the beta";
+    }
+  });
+}
+
 initTheme();
 initMobileMenu();
 initHeroVideo();
@@ -786,3 +879,4 @@ initCopyEmail();
 initContactForm();
 initPricingIdea();
 initStayNotified();
+initBetaModal();
