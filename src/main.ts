@@ -90,9 +90,9 @@ function initStoryReel() {
   if (!stage || !beatsWrap || !beats.length || !frames.length) return;
 
   const badges = [
-    "MOBILE-FIRST · AFTER HOURS",
-    "TEAM WORKSPACE · IN PROGRESS",
-    "EXAMPLE SCENARIO · DIRECTORY IN PROGRESS"
+    "AFTER HOURS",
+    "TEAM WORKSPACE (IN PROGRESS)",
+    "DIRECTORY IN PROGRESS"
   ];
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -103,7 +103,7 @@ function initStoryReel() {
   const updateCounter = () => {
     if (!counter) return;
     counter.textContent = paused
-      ? `0${current + 1} / 0${beats.length} · PAUSED`
+      ? `0${current + 1} / 0${beats.length} (PAUSED)`
       : `0${current + 1} / 0${beats.length}`;
   };
 
@@ -304,7 +304,7 @@ function initChwCalculator() {
     const sUnit = isImp ? "kg" : "lb";
 
     outChargeable.textContent = `${fmt(chwPrimary, 1)} ${pUnit}`;
-    outChargeableAlt.textContent = `${fmt(chwSecondary, 1)} ${sUnit} · Exact: ${fmt(exactDisplay, 2)} ${pUnit}`;
+    outChargeableAlt.textContent = `${fmt(chwSecondary, 1)} ${sUnit} (Exact: ${fmt(exactDisplay, 2)} ${pUnit})`;
 
     outGross.textContent = isImp
       ? `${fmt(totalGrossKg * LB_PER_KG, 2)} lb`
