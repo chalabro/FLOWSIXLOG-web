@@ -18,6 +18,7 @@ Dernière mise à jour : **23 déc. 2026** (par Gemini / Antigravity).
 - **Langue** : anglais uniquement.
 - **Thème** : clair par défaut (`#f3f5f8`) avec bascule sombre (`#121821`), polices auto-hébergées `Manrope` + `DM Mono`, zéro mur de tuiles.
 - **Phrase signature validée par le propriétaire** : *« Freight information, finally in one place. »*
+- **Slogan retenu pour le lancement** (validé le 24 déc. 2026) : *« Enough hassle. FlowSix is here. »* (à activer lors de l’ouverture de l’app ; pas encore affiché sur le site tant que la bêta vise le 1er mars 2027).
 - **Sections** :
   1. **Hero** : message d'accès honnête (connexion prête avec l'app, vérifications finales en cours) + vidéo tarmac mobile-first (`hero-tarmac-mobile-v2.mp4`, 10 s, validée le 21 déc. 2026 — agent tenant son porte-bloc puis soulagé en regardant le téléphone de la coordinatrice, logo « 6 » brodé sur les vestes).
   2. **Three moments (`#story`, 10 s par scène)** :
